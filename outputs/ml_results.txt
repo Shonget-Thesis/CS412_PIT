@@ -1,0 +1,84 @@
+==============================================================================
+CS 413 FINAL PROJECT - ML-BASED SENTIMENT ANALYSIS RESULTS
+Domain: Philippine fuel crisis & transport strikes (YouTube comments)
+==============================================================================
+Labelled comments (gold standard): 500   negative=365, neutral=101, positive=34
+Train / test split: 400 / 100 (stratified 80/20, random_state=42)
+Features: TF-IDF on lemmatized text, unigrams + bigrams, min_df=2, sublinear tf
+Hyper-parameters chosen by 5-fold grid search on the TRAINING set only (scoring = macro F1)
+
+------------------------------------------------------------------------------
+LOGISTIC REGRESSION   best params: {'clf__C': 1}   TF-IDF features: 720
+------------------------------------------------------------------------------
+Test accuracy: 0.660   macro precision: 0.458   macro recall: 0.465   macro F1: 0.460
+
+              precision    recall  f1-score   support
+
+    negative      0.797     0.753     0.775        73
+     neutral      0.476     0.500     0.488        20
+    positive      0.100     0.143     0.118         7
+
+    accuracy                          0.660       100
+   macro avg      0.458     0.465     0.460       100
+weighted avg      0.684     0.660     0.671       100
+
+Confusion matrix (rows = true, columns = predicted):
+               pred negative  pred neutral  pred positive
+true negative             55            11              7
+true neutral               8            10              2
+true positive              6             0              1
+
+------------------------------------------------------------------------------
+MULTINOMIAL NAIVE BAYES   best params: {'clf__alpha': 0.05}   TF-IDF features: 720
+------------------------------------------------------------------------------
+Test accuracy: 0.760   macro precision: 0.492   macro recall: 0.432   macro F1: 0.440
+
+              precision    recall  f1-score   support
+
+    negative      0.775     0.945     0.852        73
+     neutral      0.700     0.350     0.467        20
+    positive      0.000     0.000     0.000         7
+
+    accuracy                          0.760       100
+   macro avg      0.492     0.432     0.440       100
+weighted avg      0.706     0.760     0.715       100
+
+Confusion matrix (rows = true, columns = predicted):
+               pred negative  pred neutral  pred positive
+true negative             69             3              1
+true neutral              13             7              0
+true positive              7             0              0
+
+==============================================================================
+COMPARISON ON THE SAME HELD-OUT TEST SET (n=100)
+==============================================================================
+                         accuracy  precision  recall     f1  weighted_f1
+Majority baseline            0.73      0.243   0.333  0.281        0.616
+Logistic Regression          0.66      0.458   0.465  0.460        0.671
+Multinomial Naive Bayes      0.76      0.492   0.432  0.440        0.715
+VADER                        0.48      0.433   0.457  0.395        0.543
+TextBlob                     0.46      0.466   0.564  0.412        0.494
+AFINN                        0.54      0.454   0.540  0.445        0.586
+Lexicon majority vote        0.49      0.438   0.529  0.418        0.534
+
+==============================================================================
+ROBUSTNESS CHECK ON ALL 500 LABELLED COMMENTS
+ML = 5-fold cross-validated predictions; lexicons need no training
+==============================================================================
+                         accuracy  precision  recall     f1  weighted_f1
+Logistic Regression         0.700      0.494   0.476  0.482        0.694
+Multinomial Naive Bayes     0.730      0.411   0.374  0.365        0.667
+VADER                       0.490      0.462   0.559  0.427        0.544
+TextBlob                    0.378      0.430   0.501  0.345        0.411
+AFINN                       0.512      0.461   0.563  0.438        0.561
+Lexicon majority vote       0.474      0.451   0.559  0.417        0.520
+
+BEST ML MODEL (highest cross-validated macro F1): Logistic Regression
+Note: accuracy alone is misleading here - the majority baseline that always says
+'negative' already reaches high accuracy, so macro F1 (each class weighted equally)
+is the main metric used to rank the methods.
+
+Top words per class (Logistic Regression coefficients):
+  negative : emoji_face_with_tears_of_joy, america, world, corrupt, trump, not, usa, american, support, stop, suffer, politician
+  neutral  : buy, emoji_person_shrugging, bicycle, king, oil, reduce, well, let, tax, day, happens, jeepneys
+  positive : good, president, video, pray, one, pbbm, emoji_fuel_pump, phillipines, not send, mean, god, beauty

@@ -1,3 +1,14 @@
+"""
+Task 2 (part 1) - Language detection + offline translation to English.
+
+The lexicons (VADER, TextBlob, AFINN) only understand English, so Tagalog/Taglish,
+Cebuano and other non-English comments are translated with Meta's NLLB-200 model.
+Spam (copy-pasted essays over 3,000 characters) is removed here.
+
+Input:  outputs/raw_comments.csv         (from task1_collect_comments.py)
+Output: outputs/translated_comments.csv  (adds language, text_en, translated)
+Next:   python sentiment_analysis.py
+"""
 import json
 import os
 import re
@@ -10,8 +21,8 @@ from lingua import Language, LanguageDetectorBuilder
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INPUT_FILE = os.path.join(HERE, "youtube_comments.csv")
-OUTPUT_FILE = os.path.join(HERE, "youtube_comments_en.csv")
+INPUT_FILE = os.path.join(HERE, "outputs", "raw_comments.csv")
+OUTPUT_FILE = os.path.join(HERE, "outputs", "translated_comments.csv")
 CACHE_FILE = os.path.join(HERE, "offline_translation_cache.json")
 
 MODEL_NAME = "facebook/nllb-200-distilled-600M"
@@ -126,7 +137,7 @@ def save_cache(cache):
 
 def main():
     if not os.path.exists(INPUT_FILE):
-        sys.exit("youtube_comments.csv not found. Run scrape.py first.")
+        sys.exit("outputs/raw_comments.csv not found. Run task1_collect_comments.py first.")
 
     df = pd.read_csv(INPUT_FILE)
     df["text"] = df["text"].fillna("").astype(str).str.strip()

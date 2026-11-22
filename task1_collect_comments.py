@@ -1,3 +1,14 @@
+"""
+Task 1 - Data collection: public YouTube comments on the Philippine fuel crisis
+and transport strikes, via the official YouTube Data API v3.
+
+Ethical protocol: only public news videos, read-only (no posting/replying), and
+only the comment text, timestamp, like count and source video are saved.
+Usernames, profile links and comment IDs are never written to disk.
+
+Output: outputs/raw_comments.csv
+Run:    set YOUTUBE_API_KEY first, then  python task1_collect_comments.py
+"""
 import os
 import re
 import sys
@@ -38,8 +49,11 @@ VIDEOS_PER_QUERY = 10  # each search costs 100 of your 10,000 daily quota units
 MAX_COMMENTS_PER_VIDEO = 1000
 INCLUDE_REPLIES = False
 
-# Output file (saved next to this script).
-OUTPUT_FILE = "youtube_comments.csv"
+# Output file (Task 1 deliverable).
+OUTPUT_FILE = os.path.join("outputs", "raw_comments.csv")
+
+# @usernames written inside a comment are masked (timestamps like @2:56 are kept).
+HANDLE = re.compile(r"(?<![\w@])@[A-Za-z][\w.\-]{2,}")
 
 VIDEO_TITLES = {}  # filled in by search: video_id -> title
 
@@ -79,15 +93,13 @@ def comment_row(video_id, item, comment_type, parent_id=None):
     return {
         "video_id": video_id,
         "video_title": VIDEO_TITLES.get(video_id, ""),
-        "comment_id": item["id"],
+        "comment_id": item["id"],   # used only to drop duplicates, never saved
         "type": comment_type,
-        "parent_id": parent_id,
-        "author": s.get("authorDisplayName"),
-        "text": s.get("textOriginal"),
-        "likes": s.get("likeCount", 0),
         "published_at": s.get("publishedAt"),
-        "updated_at": s.get("updatedAt"),
+        "likes": s.get("likeCount", 0),
+        "text": HANDLE.sub("@user", s.get("textOriginal") or ""),
     }
+    # authorDisplayName / authorChannelUrl / profile images are deliberately not read.
 
 
 def fetch_replies(youtube, video_id, parent_id):
@@ -181,8 +193,11 @@ def main():
     if not all_rows:
         sys.exit("No comments collected.")
 
-    df = pd.DataFrame(all_rows).drop_duplicates(subset="comment_id")
+    df = pd.DataFrame(all_rows).drop_duplicates(subset="comment_id").reset_index(drop=True)
+    df.insert(0, "comment_no", range(len(df)))
+    df = df[["comment_no", "video_id", "published_at", "likes", "text"]]  # no identifiers
     output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), OUTPUT_FILE)
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     # utf-8-sig so Excel shows emojis and non-English text correctly
     df.to_csv(output_path, index=False, encoding="utf-8-sig")
     print(f"\nSaved {len(df)} comments to {output_path}")
