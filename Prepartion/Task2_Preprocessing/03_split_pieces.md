@@ -33,42 +33,43 @@ def split_pieces(text):
 ## Pseudocode (plain English)
 
 ```text
-SET the longest allowed piece to 200 characters
+SET MAX_PIECE_CHARS = 200
 
 
 FUNCTION split_pieces(text)
 
-    GET all the letters in the text
+    SET letters = every letter in text
 
-    IF more than 70% of the letters are capital letters:
-        CHANGE the text to lowercase
-        (shouting in ALL CAPS translates badly)
+    IF letters is not empty
+       AND more than 70% of letters are capitals:
+        SET text = text in lowercase
+        (ALL-CAPS translates badly)
 
-    SPLIT the text into sentences at . ! ? … or new lines
+    SET sentences = text SPLIT after . ! ? … or at new lines, each trimmed
+    SET sentences = only the sentences that contain a letter,
+                    with extra spaces squeezed
 
-    REMOVE sentences that have no letters (emoji-only parts)
+    SET pieces = empty list
 
-    CREATE an empty list of pieces
+    FOR EACH sentence s in sentences:
 
-    FOR EACH sentence:
+        WHILE s is longer than MAX_PIECE_CHARS:
+            SET cut = position of the last comma or space before character 200
+            IF cut is 50 or less:
+                SET cut = MAX_PIECE_CHARS
+            ADD s up to cut to pieces
+            SET s = the rest of s after cut
 
-        WHILE the sentence is longer than 200 characters:
-            FIND the last comma or space before character 200
-            CUT the sentence there
-            ADD the first part to the list of pieces
-            CONTINUE with the remaining part
+        IF pieces is not empty AND the last piece is shorter than 20 characters:
+            JOIN s onto the last piece
+            (short bits translate better with context)
+        OTHERWISE IF s is not empty:
+            ADD s to pieces
 
-        IF the previous piece is very short (under 20 characters):
-            JOIN this sentence to the previous piece
-            (short parts translate better with context)
+    IF pieces is empty:
+        RETURN [ text with extra spaces squeezed ]
 
-        OTHERWISE:
-            ADD the sentence to the list as a new piece
-
-    IF the list is empty:
-        RETURN the whole text as one piece
-
-    RETURN the list of pieces
+    RETURN pieces
 
 END FUNCTION
 ```

@@ -19,25 +19,23 @@ def full_clean(text):
 
 ```text
 FUNCTION full_clean(text)
-    (used for the machine learning model)
+    (used for the ML model)
 
-    REMOVE all web links and @usernames
+    SET text = text with every URL, HANDLE and "@user" replaced by a space
 
-    CHANGE every emoji into a word
-        (example: 😂 becomes emoji_face_with_tears_of_joy)
+    SET text = text with every emoji changed into a word
+        (😂 becomes " emoji_face_with_tears_of_joy ")
 
-    CHANGE all letters to lowercase
-    CHANGE curly apostrophes (’) into straight ones (')
+    SET text = text in lowercase, with ’ changed to '
 
-    CHANGE "n't" into " not"
-        (example: don't becomes do not)
+    SET text = text with every "n't" changed to " not"
+        (don't becomes do not)
 
-    REMOVE everything that is not a letter, an underscore, or a space
+    SET text = text with every character that is NOT a-z, "_" or a space
+               replaced by a space
         (numbers and punctuation disappear)
 
-    REPLACE multiple spaces with a single space
-
-    RETURN the cleaned text
+    RETURN text with multiple spaces squeezed into one
 
 END FUNCTION
 ```

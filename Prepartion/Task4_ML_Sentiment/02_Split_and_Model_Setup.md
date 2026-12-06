@@ -32,37 +32,38 @@ models = {
 ## Pseudocode (plain English)
 
 ```text
-LOAD the scikit-learn tools
+IMPORT the scikit-learn tools:
+    DummyClassifier, TfidfVectorizer, LogisticRegression, MultinomialNB, Pipeline,
+    GridSearchCV, StratifiedKFold, cross_val_predict, train_test_split,
+    and the metric functions
 
-SET the random seed to 42
-    (so the results are the same every time)
+SET SEED = 42   (so every random step gives the same result each run)
 
-SET X = the cleaned text (the input)
-SET y = the manual label (the correct answer)
+SET X = data["processed_text"]   (the input)
+SET y = data["label"]            (the correct answer)
 
-SPLIT the 500 comments into:
-    - 80% for training (400 comments)
-    - 20% for testing (100 comments)
-    (both parts keep the same % of each label)
+SET train, test = SPLIT data into 80% train (400) and 20% test (100),
+                  keeping the same % of each label in both (stratify = y)
 
-PREPARE 5-fold cross-validation
-    (also keeping the same % of each label in each fold)
+SET cv = 5-fold cross-validation, shuffled,
+         keeping the same % of each label in each fold
 
-SET the TF-IDF settings:
-    - use single words AND pairs of words
-    - ignore words that appear in fewer than 2 comments
-    - use the log of word counts (so repeated words don't dominate)
+SET TFIDF = the TF-IDF settings:
+    - ngram_range = (1, 2)   single words AND word pairs
+    - min_df = 2             ignore words found in fewer than 2 comments
+    - sublinear_tf = True    use 1 + log(count) instead of the raw count
 
 
-CREATE MODEL 1: Logistic Regression
-    - Step 1: turn text into TF-IDF numbers
-    - Step 2: Logistic Regression (gives extra weight to rare labels)
-    - Settings to try: C = 0.3, 1, 3, 10
+SET models = a dictionary with two entries:
 
-CREATE MODEL 2: Multinomial Naive Bayes
-    - Step 1: turn text into TF-IDF numbers
-    - Step 2: Naive Bayes
-    - Settings to try: alpha = 0.05, 0.1, 0.3, 1.0
+    "Logistic Regression":
+        - pipeline: TfidfVectorizer(TFIDF) -> LogisticRegression
+                    (class_weight = "balanced", max_iter = 2000)
+        - settings to try: C = 0.3, 1, 3, 10
+
+    "Multinomial Naive Bayes":
+        - pipeline: TfidfVectorizer(TFIDF) -> MultinomialNB
+        - settings to try: alpha = 0.05, 0.1, 0.3, 1.0
 ```
 
 ## What it does

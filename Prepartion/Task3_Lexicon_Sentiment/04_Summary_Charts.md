@@ -41,38 +41,53 @@ agree.round(0)
 ## Pseudocode (plain English)
 
 ```text
-CHART 1: Sentiment distribution per lexicon
+-- Chart 1: label distribution per lexicon --
 
-    CREATE 3 charts side by side
+CREATE a figure with 3 charts side by side
 
-    FOR EACH lexicon (VADER, TextBlob, AFINN):
-        COUNT the % of negative, neutral, and positive comments
-        DRAW one bar per label in its color
-        WRITE the % above each bar
+FOR EACH lexicon m (vader, textblob, afinn) and its chart ax:
+    SET counts = the % of negative, neutral, positive in m's label column
+    DRAW one bar per label in its color (COLORS)
 
-    SAVE the chart as charts/lexicon_distribution.png
+    FOR EACH bar:
+        WRITE its % just above the bar
 
+    SET the chart title to the lexicon name
+    SET the y-axis from 0 to 60
+    HIDE the top and right border lines
 
-CHART 2: Score distributions
-
-    CREATE 3 charts side by side
-
-    FOR EACH score (VADER compound, TextBlob polarity, AFINN score):
-        IF it is AFINN:
-            LIMIT the scores to between -20 and +20 (easier to read)
-
-        DRAW a histogram (how many comments got each score)
-        DRAW a vertical line at 0
-
-    SAVE the chart as charts/lexicon_score_histograms.png
+SET the first chart's y-axis label to "% of comments"
+SET the figure title to "Sentiment distribution per lexicon (all comments)"
+SAVE the figure as outputs/charts/lexicon_distribution.png
+SHOW the figure
 
 
-TABLE: Agreement between lexicons
+-- Chart 2: score histograms --
 
-    FOR EACH pair of lexicons:
-        CALCULATE the % of comments where both give the same label
+CREATE a figure with 3 charts side by side
 
-    DISPLAY the agreement table
+FOR EACH score column (vader_compound, textblob_polarity, afinn_score) and its chart ax:
+    LIMIT the scores to between -20 and +20
+        (only changes AFINN, the others are already -1 to +1)
+    DRAW a histogram with 30 bins
+    DRAW a vertical line at 0
+    SET the chart title
+    HIDE the top and right border lines
+
+SET the figure title to "Polarity score distributions"
+SAVE the figure as outputs/charts/lexicon_score_histograms.png
+SHOW the figure
+
+
+-- Agreement table --
+
+SET names = vader_label -> "VADER", textblob_label -> "TextBlob", afinn_label -> "AFINN"
+
+SET agree = a table where, FOR EACH pair of lexicons (a, b):
+    cell = % of comments where a's label equals b's label
+
+DISPLAY "How often two lexicons give the same label (%):"
+DISPLAY agree, rounded
 ```
 
 ## What it does

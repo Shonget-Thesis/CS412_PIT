@@ -37,33 +37,30 @@ print(f"{len(final):,} comments ready for preprocessing")
 ## Pseudocode (plain English)
 
 ```text
-INSTALL the NLP libraries:
-    - vaderSentiment, textblob, afinn (the three lexicons)
-    - emoji (to turn emojis into words)
-    - nltk (for tokenizing, stopwords, and lemmatizing)
+RUN pip to install: vaderSentiment, textblob, afinn, emoji, nltk
 
-LOAD the libraries
+IMPORT os, numpy, pandas, matplotlib, nltk, emoji, re
+IMPORT stopwords and wordnet from nltk
+IMPORT WordNetLemmatizer from nltk
 
-DOWNLOAD the NLTK data files:
-    - the tokenizer
-    - the stopword list
-    - the WordNet dictionary (for lemmatizing)
-    - the part-of-speech tagger
+FOR EACH pkg in [punkt, punkt_tab, stopwords, wordnet, omw-1.4, the two POS taggers]:
+    DOWNLOAD pkg quietly
 
-CREATE the folder outputs/charts
+CREATE the folder outputs/charts (no error if it already exists)
+SET pandas to show up to 120 characters per column
 
-IF the translated comments are not loaded yet
-   (Tasks 1 and 2 were skipped):
+IF the variable final does not exist (Steps 1-10 were skipped):
 
-    IF the file translated_comments.csv does not exist:
-        ASK the user to upload it
+    IF outputs/translated_comments.csv does not exist:
+        DISPLAY "Upload translated_comments.csv"
+        ASK the user to upload the file
+        MOVE it to outputs/translated_comments.csv
 
-    LOAD translated_comments.csv
+    SET final = LOAD outputs/translated_comments.csv
 
-MAKE SURE every English text is a string
-    (replace missing text with an empty string)
+SET final["text_en"] = text_en with missing values replaced by "", as strings
 
-DISPLAY how many comments are ready
+DISPLAY "<number> comments ready for preprocessing"
 ```
 
 ## What it does

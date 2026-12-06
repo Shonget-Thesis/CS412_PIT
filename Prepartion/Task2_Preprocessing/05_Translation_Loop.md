@@ -29,32 +29,34 @@ print(f"Finished in {(time.time() - start) / 60:.1f} minutes")
 ## Pseudocode (plain English)
 
 ```text
-FIND the comments that need translation
-    (every comment that is NOT English and NOT emoji-only)
+SET needs_translation = True for each comment whose language is NOT "en" and NOT "none"
+SET todo = the text and nllb_code of those comments, each unique text only once
+DISPLAY "Translating <number> comments..."
 
-KEEP each unique comment text only once
+SET translations = empty dictionary
+SET start = the current time
 
-DISPLAY how many comments will be translated
+FOR EACH src_code and its group of comments in todo (grouped by nllb_code):
 
-CREATE an empty dictionary for the translations
+    SET texts = the list of comment texts in the group
+    SET pieces = empty list
+    SET owners = empty list
 
-FOR EACH source language:
+    FOR EACH comment t in texts:
+        FOR EACH piece p in split_pieces(t):
+            ADD p to pieces
+            ADD t to owners   (remember which comment p came from)
 
-    FOR EACH comment in that language:
-        SPLIT the comment into pieces using split_pieces
-        REMEMBER which comment each piece belongs to
+    SET english = translate_pieces(pieces, src_code)
 
-    TRANSLATE all the pieces using translate_pieces
+    FOR EACH comment t in texts:
+        SET translations[t] = JOIN with spaces every English piece whose owner is t
 
-    FOR EACH comment in that language:
-        JOIN its English pieces back together
-        SAVE the result in the dictionary
-
-    DISPLAY the progress and the time taken
+    DISPLAY "<src_code>: <number> comments done (<seconds>s)"
 
 END FOR
 
-DISPLAY the total time in minutes
+DISPLAY "Finished in <minutes> minutes"
 ```
 
 ## What it does

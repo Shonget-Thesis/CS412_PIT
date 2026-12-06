@@ -37,28 +37,43 @@ pct.round(1)
 ## Pseudocode (plain English)
 
 ```text
-RETRAIN the best model (Logistic Regression) on ALL 500 labelled comments
+SET final_model = fitted[best] RETRAINED on all 500 labelled comments (X, y)
 
-PREDICT the label of EVERY comment (about 2,988)
-
-SAVE the predictions as outputs/ml_predictions.csv
-
-
-FOR EACH source (manual labels, VADER, TextBlob, AFINN, ML model):
-    CALCULATE the % of negative, neutral, and positive comments
+SET pred = a copy of clean with the columns comment_no, video_id, text_en
+SET pred["ml_label"] = final_model's prediction for every comment's processed_text
+SAVE pred as outputs/ml_predictions.csv
 
 
-DRAW one horizontal bar per source, split into three colored parts:
-    - red part   = % negative
-    - gray part  = % neutral
-    - blue part  = % positive
+SET dists = the label column of each source:
+    - "Manual labels (500)"       = gold's labels
+    - "VADER", "TextBlob", "AFINN" = lex's label columns
+    - "ML (Logistic)"             = pred's ml_label
 
-    IF a part is at least 6% wide:
-        WRITE its % inside it
+SET pct = a table of the % of negative, neutral, positive for each source
+    (0 where a label never appears)
 
-SAVE the chart as charts/sentiment_distribution.png
 
-DISPLAY the % table
+CREATE a figure
+SET left = 0 for every source   (where the next part of each bar starts)
+
+FOR EACH label lab (negative, neutral, positive):
+    DRAW one horizontal bar part per source:
+        width = pct of lab, starting at left, in lab's color
+
+    FOR EACH source:
+        IF the part is at least 6% wide:
+            WRITE its % in the middle of the part
+            (white text, except black on the gray neutral part)
+
+    INCREASE left by pct of lab
+
+PUT the first source at the top
+SET the x-axis from 0 to 100 and label it "% of comments"
+SET the title, put the legend below the chart, hide the top and right border lines
+SAVE the figure as outputs/charts/sentiment_distribution.png
+SHOW the figure
+
+DISPLAY pct, rounded
 ```
 
 ## What it does

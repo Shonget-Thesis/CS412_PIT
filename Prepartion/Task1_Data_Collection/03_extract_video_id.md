@@ -47,33 +47,32 @@ print(f"{len(video_ids)} videos:", video_ids)
 ## Pseudocode (plain English)
 
 ```text
-CREATE a list of the 10 YouTube video links to collect from
+SET VIDEOS = the list of the 10 YouTube links
 
-SET the collection rules:
-    - Take at most 1,000 comments from EACH video
-    - Do NOT collect replies
-    - The whole dataset must have at least 1,000 comments
+SET MAX_COMMENTS_PER_VIDEO = 1000   (take at most 1,000 from EACH video)
+SET INCLUDE_REPLIES = False         (do not collect replies)
+SET MIN_TOTAL_COMMENTS = 1000       (minimum for the WHOLE dataset)
 
 
 FUNCTION extract_video_id(value)
 
-    CREATE a list of YouTube link patterns:
-        - Regular YouTube URL
-        - Shortened YouTube URL
-        - YouTube Shorts URL
-        - Embedded YouTube URL
+    SET patterns = a list of YouTube link patterns:
+        - Regular YouTube URL   (watch?v=ID)
+        - Shortened YouTube URL (youtu.be/ID)
+        - YouTube Shorts URL    (shorts/ID)
+        - Embedded YouTube URL  (embed/ID)
 
-    FOR EACH pattern in the list:
-        CHECK if the input matches the pattern
+    FOR EACH pattern in patterns:
+        CHECK if value matches the pattern
 
         IF a match is found:
             EXTRACT the 11-character video ID
             RETURN the video ID
 
-    CHECK if the input is already an 11-character video ID
+    CHECK if value is already an 11-character video ID
 
     IF it is:
-        RETURN the input
+        RETURN value
 
     OTHERWISE:
         DISPLAY an error because no valid video ID was found
@@ -81,12 +80,10 @@ FUNCTION extract_video_id(value)
 END FUNCTION
 
 
-FOR EACH link in the video list:
-    GET its video ID using extract_video_id
+SET video_ids = extract_video_id(v) FOR EACH link v in VIDEOS
+REMOVE duplicate IDs from video_ids (keeping the original order)
 
-REMOVE any duplicate IDs (keeping the original order)
-
-DISPLAY how many videos there are and their IDs
+DISPLAY the number of videos and video_ids
 ```
 
 ## What it does

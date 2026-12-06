@@ -23,26 +23,25 @@ def fetch_replies(video_id, parent_id):
 ```text
 FUNCTION fetch_replies(video_id, parent_id)
 
-    CREATE an empty list for the replies
-    START at the first page
+    SET rows = empty list
+    SET page_token = None   (start at the first page)
 
-    REPEAT:
-        ASK YouTube for up to 100 replies to this comment
+    REPEAT forever:
+        SET response = ASK YouTube for up to 100 replies to comment parent_id,
+                       on page page_token, as plain text
 
-        FOR EACH reply received:
-            TURN it into a row using comment_row
-            ADD the row to the list
+        FOR EACH item in response["items"]:
+            ADD comment_row(video_id, item, "reply") to rows
 
-        GET the "next page" token from YouTube's answer
+        SET page_token = response["nextPageToken"]
 
-        IF there is no next page:
-            RETURN the list of replies
+        IF there is no page_token:
+            RETURN rows
 
 END FUNCTION
 
 
-NOTE: This function is never used in our run,
-      because collecting replies is switched off (INCLUDE_REPLIES = False).
+NOTE: never called in our run, because INCLUDE_REPLIES = False
 ```
 
 ## What it does

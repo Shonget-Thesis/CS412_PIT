@@ -16,18 +16,12 @@ for i, cls in enumerate(lr.named_steps["clf"].classes_):
 ## Pseudocode (plain English)
 
 ```text
-GET the trained Logistic Regression model
+SET lr = fitted["Logistic Regression"]
+SET vocab = the list of words / word pairs from lr's TF-IDF step
 
-GET the vocabulary
-    (the word or word pair behind each TF-IDF column)
-
-FOR EACH label (negative, neutral, positive):
-    GET the weight of every word for this label
-        (how strongly the word points to this label)
-
-    FIND the 12 words with the highest weights
-
-    DISPLAY the label and its top 12 words
+FOR EACH label number i and label cls in lr's classes (negative, neutral, positive):
+    SET top = the positions of the 12 highest weights in lr's weights for label i
+    DISPLAY cls + the words in vocab at those positions
 ```
 
 ## What it does

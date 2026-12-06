@@ -53,44 +53,52 @@ lex[["text_en", "vader_compound", "vader_label", "textblob_polarity", "textblob_
 ## Pseudocode (plain English)
 
 ```text
-LOAD the three lexicons: VADER, TextBlob, AFINN
+IMPORT VADER, TextBlob and AFINN
 
-SET the chart colors:
-    - red for negative
-    - gray for neutral
-    - blue for positive
+SET LABELS = ["negative", "neutral", "positive"]
+SET COLORS = red for negative, gray for neutral, blue for positive
 
+(to_label is defined here)
 
-FOR EACH comment (lightly cleaned English text):
+SET vader = a new VADER analyzer
+SET afinn = a new AFINN scorer (that also scores emoticons like :) )
 
-    VADER:
-        GET the negative, neutral, and positive proportions
-        GET the compound score (from -1 to +1)
-        LABEL it using to_label(compound, 0.05)
-
-    TextBlob:
-        GET the polarity score (from -1 to +1)
-        GET the subjectivity score (0 = fact, 1 = opinion)
-        LABEL it using to_label(polarity)
-
-    AFINN:
-        GET the total of all word scores
-        LABEL it using to_label(score)
-
-    MAJORITY VOTE:
-        LABEL it using majority (the label at least 2 lexicons agree on)
-
-END FOR
-
-SAVE all scores and labels as outputs/lexicon_results.csv
-
-CREATE a table showing the % of negative, neutral, and positive
-    for each method
-
-DISPLAY the table
+SET lex = a copy of clean with the columns comment_no, video_id, text_en, lexicon_text
 
 
-(cell 35) DISPLAY 8 random comments with all their scores (for the slide)
+-- VADER --
+SET v = vader.polarity_scores(lexicon_text) FOR EACH comment
+SET lex vader_neg, vader_neu, vader_pos, vader_compound = v's neg, neu, pos, compound
+SET lex["vader_label"] = to_label(vader_compound, 0.05) FOR EACH comment
+
+-- TextBlob --
+SET blobs = TextBlob(lexicon_text) FOR EACH comment
+SET lex["textblob_polarity"]     = each blob's polarity      (-1 to +1)
+SET lex["textblob_subjectivity"] = each blob's subjectivity  (0 to 1)
+SET lex["textblob_label"]        = to_label(textblob_polarity)
+
+-- AFINN --
+SET lex["afinn_score"] = afinn.score(lexicon_text) FOR EACH comment
+SET lex["afinn_label"] = to_label(afinn_score)
+
+
+(majority is defined here)
+
+SET lex["lexicon_majority"] = majority(row) FOR EACH row of lex
+
+
+SAVE lex WITHOUT lexicon_text as outputs/lexicon_results.csv
+DISPLAY "Saved outputs/lexicon_results.csv"
+
+SET dist = a table with, for each method (VADER, TextBlob, AFINN, Majority vote):
+    the % of comments labelled negative, neutral, positive (1 decimal)
+
+DISPLAY "Label distribution (% of comments):"
+DISPLAY dist
+
+
+(cell 35)
+DISPLAY 8 random comments (random_state = 7) with their text and every score and label
 ```
 
 ## What it does

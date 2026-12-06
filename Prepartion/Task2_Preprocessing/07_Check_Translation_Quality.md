@@ -17,19 +17,17 @@ display(suspect[["text", "text_en"]])
 ## Pseudocode (plain English)
 
 ```text
-PICK 10 random translated comments
+SET sample = 10 random translated comments (random_state = 3)
+             with the columns language, text, text_en
+DISPLAY sample
 
-DISPLAY each one's language, original text, and English translation
+SET ratio = length of text_en / length of text, for each comment
 
-FOR EACH translated comment:
-    COMPARE the length of the English text with the original text
+SET suspect = the comments that were translated AND have ratio < 0.5
+    (the English is less than half as long, so part may be missing)
 
-FIND the translations that are less than half as long as the original
-    (the model may have left out part of the comment)
-
-DISPLAY how many suspicious translations there are
-
-DISPLAY them so they can be checked by hand
+DISPLAY "<number> translations are less than half the original length - worth checking:"
+DISPLAY the text and text_en of suspect
 ```
 
 ## What it does

@@ -25,29 +25,24 @@ def comment_row(video_id, item, comment_type):
 ## Pseudocode (plain English)
 
 ```text
-CREATE a pattern that finds @usernames inside a comment
-    (but ignores timestamps like @2:56)
+SET HANDLE = a pattern that finds @usernames in text
+    (it ignores timestamps like @2:56)
 
 
 FUNCTION comment_row(video_id, item, comment_type)
 
-    GET the comment details from the YouTube response
+    SET s = item["snippet"]   (where the comment's details are)
 
-    DO NOT read:
-        - the author's name
-        - the author's channel link
-        - the author's profile photo
-        (this protects the commenters' privacy)
+    NOTE: the author's name, channel link and profile photo are NEVER read
 
-    CREATE one row with:
-        - video ID (which video the comment came from)
-        - comment ID (only used to remove duplicates, never saved)
-        - type ("comment" or "reply")
-        - date and time it was posted
-        - number of likes (use 0 if missing)
-        - the comment text, with every @username replaced by "@user"
-
-    RETURN the row
+    RETURN a row with:
+        - "video_id"     = video_id
+        - "comment_id"   = item["id"]  (only used to remove duplicates, never saved)
+        - "type"         = comment_type  ("comment" or "reply")
+        - "published_at" = s["publishedAt"]
+        - "likes"        = s["likeCount"], or 0 if missing
+        - "text"         = s["textOriginal"] (or "" if missing),
+                           with every HANDLE replaced by "@user"
 
 END FUNCTION
 ```

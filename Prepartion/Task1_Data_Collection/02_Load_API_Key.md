@@ -19,20 +19,20 @@ print("API key loaded:", "yes" if API_KEY else "NO - see the instructions above"
 ## Pseudocode (plain English)
 
 ```text
-TRY to read the API key from Colab's Secrets panel
+TRY:
+    IMPORT userdata from google.colab
+    SET API_KEY = the Colab secret named "YOUTUBE_API_KEY"
 
-IF that does not work (not in Colab, or no secret saved):
-    ASK the user to paste the API key
-    (the typing is hidden so nobody can see it)
+IF that fails (not running in Colab):
+    IMPORT getpass
+    SET API_KEY = ASK the user to paste the key (the typing is hidden)
 
-CONNECT to the YouTube Data API v3 using the key
-    and call this connection "youtube"
+SET youtube = BUILD the YouTube Data API v3 client using API_KEY
 
-IF a key was loaded:
+IF API_KEY has a value:
     DISPLAY "API key loaded: yes"
-
 OTHERWISE:
-    DISPLAY "API key loaded: NO"
+    DISPLAY "API key loaded: NO - see the instructions above"
 ```
 
 ## What it does

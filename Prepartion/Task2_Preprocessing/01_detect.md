@@ -70,51 +70,54 @@ print(df["language"].value_counts().to_string())
 ## Pseudocode (plain English)
 
 ```text
-CREATE a list of common Tagalog words
-CREATE a list of Cebuano-only words
+SET TAGALOG_WORDS = a set of common Tagalog words (ang, ng, mga, sa, po, ...)
+SET CEBUANO_WORDS = a set of Cebuano-only words (dili, naa, kaayo, ...)
 
-CREATE a list of languages the detector can choose from,
-    each with its code for the translation model
+SET LANGUAGES = for each language the detector may choose:
+    its short code and its translation-model code
+    (example: Tagalog -> "tl", "tgl_Latn")
+SET CEBUANO = ("ceb", "ceb_Latn")
+SET NO_TEXT = ("none", None)
 
-BUILD the language detector using that list of languages
+SET detector = a lingua detector that only chooses between LANGUAGES
 
 
 FUNCTION detect(text)
 
-    IF the text has no letters at all (only emojis or numbers):
-        RETURN "none" (nothing to translate)
+    IF text has no letters at all (only emojis / numbers):
+        RETURN NO_TEXT
 
-    ASK the detector for its best guess and how sure it is
+    SET top = the detector's most likely language and its confidence
 
-    IF the text has no English-alphabet letters
-       (for example Chinese, Japanese, or Russian):
-        RETURN the detector's guess
+    IF text has no A-Z letters (Chinese, Japanese, Russian, ...):
+        RETURN the codes of top's language
         (the detector is reliable for these writing systems)
 
-    GET all the words of the text in lowercase
+    SET words = the set of all words in text, in lowercase
 
-    IF any word is a Cebuano word:
-        RETURN Cebuano
+    IF any of words is in CEBUANO_WORDS:
+        RETURN CEBUANO
 
-    IF any word is a Tagalog word:
-        RETURN Tagalog
+    IF any of words is in TAGALOG_WORDS:
+        RETURN the codes of Tagalog
         (Taglish also counts as Tagalog)
 
-    IF the detector is at least 90% sure of another language
-       AND the comment has 4 or more words:
-        RETURN that language
+    IF top's language is NOT English
+       AND top's confidence >= 0.9
+       AND words has 4 or more words:
+        RETURN the codes of top's language
 
     OTHERWISE:
-        RETURN English
+        RETURN the codes of English
 
 END FUNCTION
 
 
-FOR EACH comment:
-    DETECT its language using detect
-    SAVE the language code and the translation-model code in two columns
+SET detected = detect(text) FOR EACH comment in df
+SET df["language"]  = the first part of detected   (short code, e.g. "tl")
+SET df["nllb_code"] = the second part of detected  (model code, e.g. "tgl_Latn")
 
-DISPLAY how many comments there are in each language
+DISPLAY how many comments there are per language
 ```
 
 ## What it does

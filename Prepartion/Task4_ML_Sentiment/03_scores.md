@@ -15,24 +15,16 @@ def scores(y_true, y_pred):
 ```text
 FUNCTION scores(y_true, y_pred)
 
-    FOR EACH label (negative, neutral, positive):
-        CALCULATE precision:
-            of the comments predicted as this label, how many were correct?
+    SET p, r, f = the precision, recall and F1 of y_pred compared with y_true:
+        - calculated for each label (negative, neutral, positive)
+        - then averaged with each label counting equally ("macro")
+        - a label that is never predicted counts as 0
 
-        CALCULATE recall:
-            of the comments that really have this label, how many were found?
-
-        CALCULATE F1:
-            the balance between precision and recall
-
-    CALCULATE the macro average:
-        the simple average of the 3 labels
-        (each label counts equally, no matter how many comments it has)
-
-    CALCULATE accuracy:
-        the % of all predictions that were correct
-
-    RETURN accuracy, precision, recall, and F1
+    RETURN:
+        - "accuracy"  = the % of y_pred that equal y_true
+        - "precision" = p
+        - "recall"    = r
+        - "f1"        = f
 
 END FUNCTION
 ```

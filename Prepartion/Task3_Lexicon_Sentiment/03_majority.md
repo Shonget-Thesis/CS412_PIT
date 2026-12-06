@@ -15,12 +15,11 @@ def majority(row):
 ```text
 FUNCTION majority(row)
 
-    COUNT the votes from the three lexicons:
-        - VADER's label
-        - TextBlob's label
-        - AFINN's label
+    SET votes = COUNT how many times each label appears in
+                [row.vader_label, row.textblob_label, row.afinn_label],
+                most common first
 
-    IF the most common label has at least 2 votes:
+    IF the most common label has 2 or more votes:
         RETURN that label
 
     OTHERWISE (all three labels are different):

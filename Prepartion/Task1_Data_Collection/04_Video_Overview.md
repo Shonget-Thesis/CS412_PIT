@@ -26,28 +26,34 @@ print(f"Total comments available: {overview['comments'].sum():,}")
 ## Pseudocode (plain English)
 
 ```text
-ASK YouTube for the details of all the videos in one request:
-    - title
-    - channel name
-    - publish date
-    - number of comments
+SET response = ASK YouTube for the "snippet" and "statistics"
+               of every video in video_ids (one request, IDs joined by commas)
+    - snippet    = title, channel name, publish date
+    - statistics = view, like and comment counts
 
-SAVE each video's title
-    (used later to show progress messages)
 
-CREATE a table with one row per video:
-    - video ID
-    - title
-    - channel
-    - date published
-    - number of comments
-    (if a video hides its comment count, use 0)
+SET VIDEO_TITLES = empty dictionary
 
-SORT the table so the video with the most comments is first
+FOR EACH item in response["items"]:
+    SET VIDEO_TITLES[item's ID] = item's title
 
-DISPLAY the table
 
-DISPLAY the total number of comments available across all videos
+SET overview = a new table, built like this:
+
+    FOR EACH item in response["items"]:
+        CREATE one row:
+            - "video_id"  = item's ID
+            - "title"     = item's title
+            - "channel"   = item's channel name
+            - "published" = the first 10 characters of the publish date (YYYY-MM-DD)
+            - "comments"  = item's comment count as a number (0 if missing)
+
+    SORT the rows by "comments", largest first
+
+
+DISPLAY overview
+
+DISPLAY "Total comments available:" + the sum of the "comments" column
 ```
 
 ## What it does

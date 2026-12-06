@@ -43,27 +43,37 @@ print("Saved outputs/ml_results.txt and outputs/confusion_matrix.png")
 ## Pseudocode (plain English)
 
 ```text
-FOR EACH lexicon method (VADER, TextBlob, AFINN, majority vote):
-    GET its labels for the same 100 test comments
-    CALCULATE its scores on all 500 labelled comments
+FOR EACH lexicon method m and its column col
+    (VADER, TextBlob, AFINN, Lexicon majority vote):
+    SET test_preds[m] = the test comments' values in col
+    SET cv_scores[m]  = scores(y, data[col])   (on all 500)
 
-CREATE TABLE 1: scores of every method on the 100 test comments
-CREATE TABLE 2: scores of every method on all 500 comments
+SET test_table = scores(test labels, p) FOR EACH method in test_preds, rounded
+SET cv_table   = cv_scores as a table, rounded
+SET best = the model in models with the highest cv_scores F1
 
-CHOOSE the best ML model:
-    the one with the highest cross-validated macro F1
-    (result: Logistic Regression)
+DISPLAY "=== Held-out test set (n=100) ===" and test_table
+DISPLAY "=== All 500 labelled comments (ML = 5-fold CV) ===" and cv_table
+DISPLAY "Best ML model (cross-validated macro F1):" + best
 
-DISPLAY both tables
-DISPLAY the name of the best model
 
-SAVE all reports and tables as outputs/ml_results.txt
+OPEN outputs/ml_results.txt for writing:
+    WRITE the title
+    WRITE the number of labelled comments, the train/test sizes and the TF-IDF settings
+    WRITE every text in report
+    WRITE test_table
+    WRITE cv_table
+    WRITE the name of best
 
-DRAW the confusion matrix of the best model on the test set:
-    - rows = the real label
-    - columns = the predicted label
 
-SAVE it as outputs/confusion_matrix.png
+CREATE a figure
+DRAW the confusion matrix of best's test predictions vs the test labels
+SET the title to "<best> - test set (n=100)"
+SET the x-axis label to "Predicted" and the y-axis label to "Actual (manual label)"
+SAVE the figure as outputs/confusion_matrix.png
+SHOW the figure
+
+DISPLAY "Saved outputs/ml_results.txt and outputs/confusion_matrix.png"
 ```
 
 ## What it does

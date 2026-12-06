@@ -23,30 +23,33 @@ for name, (pipe, grid) in models.items():
 ## Pseudocode (plain English)
 
 ```text
-CREATE a baseline model that always predicts the most common label ("negative")
-PREDICT the 100 test comments with the baseline
+SET fitted = empty dictionary       (the trained models)
+SET test_preds = empty dictionary   (predictions on the test set)
+SET cv_scores = empty dictionary    (scores on all 500)
+SET report = empty list             (text reports)
+
+SET test_preds["Majority baseline"] =
+    TRAIN a DummyClassifier that always predicts the most common label,
+    then PREDICT the test comments with it
 
 
-FOR EACH model (Logistic Regression, then Naive Bayes):
+FOR EACH name, (pipe, grid) in models:
 
-    GRID SEARCH using only the 400 training comments:
-        FOR EACH setting to try (for example C = 0.3, 1, 3, 10):
-            SCORE the setting using 5-fold cross-validation (macro F1)
+    SET search = GridSearchCV(pipe, grid, scored by macro F1, using cv)
+    TRAIN search on the train comments
+        (it tries every setting in grid with 5-fold CV,
+         then retrains the best one on all 400 train comments)
 
-        CHOOSE the best setting
-        TRAIN the model with that setting on all 400 training comments
+    SET fitted[name] = the best trained model
+    SET test_preds[name] = fitted[name]'s predictions on the test comments
 
-    SAVE the trained model
+    SET cv_scores[name] = scores(y, cross_val_predict(fitted[name], X, y, cv))
+        (each of the 500 comments is predicted by a model that did not see it)
 
-    PREDICT the 100 test comments
-        (comments the model has never seen)
-
-    CROSS-VALIDATE on all 500 comments:
-        each comment is predicted by a model that did not see it
-        CALCULATE the scores
-
-    DISPLAY the best setting and the report for each label
-        (precision, recall, F1)
+    SET text = name + the best settings + the classification report
+               (precision, recall, F1 for each label on the test set)
+    ADD text to report
+    DISPLAY text
 
 END FOR
 ```

@@ -27,21 +27,23 @@ print("Libraries loaded. GPU available:", torch.cuda.is_available())
 ## Pseudocode (plain English)
 
 ```text
-INSTALL the libraries that Colab does not have yet:
-    - YouTube API client (to talk to YouTube)
-    - lingua (to detect the language of a comment)
-    - sentencepiece (needed by the translation model)
+RUN pip to install:
+    - google-api-python-client
+    - lingua-language-detector
+    - sentencepiece
 
-LOAD all the tools the project needs:
-    - pandas for working with tables
-    - the YouTube API client
-    - the lingua language detector
-    - the translation model tools (transformers, torch)
+IMPORT json, re, time
+IMPORT pandas as pd
+IMPORT torch
+IMPORT build and HttpError from the YouTube API client
+IMPORT Language and LanguageDetectorBuilder from lingua
+IMPORT AutoModelForSeq2SeqLM and AutoTokenizer from transformers
+IMPORT os
 
-CREATE a folder called "outputs"
-    (if it already exists, do nothing)
+CREATE the folder "outputs" (no error if it already exists)
+SET pandas to show up to 120 characters per column
 
-DISPLAY whether a GPU is available
+DISPLAY "Libraries loaded. GPU available:" + True or False
 ```
 
 ## What it does

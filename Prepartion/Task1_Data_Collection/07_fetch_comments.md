@@ -30,34 +30,33 @@ def fetch_comments(video_id, limit):
 ```text
 FUNCTION fetch_comments(video_id, limit)
 
-    CREATE an empty list for the comments
-    SET the comment counter to 0
-    START at the first page
+    SET rows = empty list
+    SET count = 0
+    SET page_token = None   (start at the first page)
 
-    REPEAT:
-        ASK YouTube for up to 100 comments of this video, newest first
+    REPEAT forever:
+        SET response = ASK YouTube for up to 100 comment threads of video_id,
+                       on page page_token, as plain text, newest first
 
-        FOR EACH comment received:
-            TAKE the main (top-level) comment
-            TURN it into a row using comment_row
-            ADD the row to the list
-            INCREASE the counter by 1
+        FOR EACH thread in response["items"]:
+            SET top = the thread's top-level comment
+            ADD comment_row(video_id, top, "comment") to rows
+            INCREASE count by 1
 
-            IF collecting replies is switched on
-               AND this comment has replies:
-                GET its replies using fetch_replies
-                ADD them to the list
+            IF INCLUDE_REPLIES is True
+               AND the thread has more than 0 replies:
+                ADD fetch_replies(video_id, top's ID) to rows
 
-            IF the counter has reached the limit (1,000):
-                RETURN the list
+            IF limit is not None AND count >= limit:
+                RETURN rows
                 (stop early: the video is NOT skipped,
                  we keep the 1,000 comments already collected)
 
-        GET the "next page" token from YouTube's answer
+        SET page_token = response["nextPageToken"]
 
-        IF there is no next page:
-            RETURN the list
-            (the video had fewer than 1,000 comments, so we got all of them)
+        IF there is no page_token:
+            RETURN rows
+            (no more pages: the video had fewer than 1,000 comments)
 
 END FUNCTION
 ```

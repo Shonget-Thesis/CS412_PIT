@@ -32,42 +32,48 @@ raw.head()
 ## Pseudocode (plain English)
 
 ```text
-CREATE an empty list for all comments
+SET all_rows = empty list
 
-FOR EACH video:
-    TRY to collect its comments using fetch_comments (up to 1,000)
+FOR EACH video_id in video_ids:
 
-    IF YouTube returns an error (for example, comments are turned off):
-        DISPLAY "FAILED" and the reason
-        SKIP this video and continue with the next one
+    TRY:
+        SET rows = fetch_comments(video_id, MAX_COMMENTS_PER_VIDEO)
 
-    DISPLAY how many comments were collected and the video title
-    ADD the comments to the list
+    IF YouTube returns an error (HttpError):
+        SET reason = the error's reason (e.g. "commentsDisabled") or its status code
+        DISPLAY "<video_id>: FAILED (<reason>) - comments may be disabled"
+        SKIP to the next video
+
+    DISPLAY video_id, the number of rows, and the first 70 characters of its title
+    ADD rows to all_rows
 
 END FOR
 
-CREATE a table from all collected comments
 
-REMOVE duplicate comments (same comment ID)
+SET raw = a table made from all_rows
+REMOVE rows that have the same "comment_id"
+RENUMBER the rows from 0
 
-ADD a column "comment_no" numbered 0, 1, 2, ...
-    (our own anonymous number for each comment)
+INSERT a first column "comment_no" = 0, 1, 2, ...
 
-KEEP only these columns:
+KEEP only these columns of raw:
     - comment_no
     - video_id
     - published_at
     - likes
     - text
-    (the comment ID is dropped here, so it is never saved)
+    ("comment_id" is dropped here, so it is never saved)
 
-SAVE the table as outputs/raw_comments.csv
+SAVE raw as outputs/raw_comments.csv  (utf-8-sig, so Excel shows emojis)
 
-IF there are at least 1,000 comments:
-    DISPLAY "Minimum of 1,000 reached"
+DISPLAY "Collected <number> comments -> outputs/raw_comments.csv"
 
+IF the number of rows >= MIN_TOTAL_COMMENTS:
+    DISPLAY "Minimum of 1,000 reached ✅"
 OTHERWISE:
-    DISPLAY a warning to add more videos
+    DISPLAY "⚠️ Under 1,000 - add more videos in Step 3"
+
+SHOW the first 5 rows of raw
 ```
 
 ## What it does
