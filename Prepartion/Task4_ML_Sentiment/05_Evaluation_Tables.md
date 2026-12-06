@@ -43,37 +43,20 @@ print("Saved outputs/ml_results.txt and outputs/confusion_matrix.png")
 ## Pseudocode (plain English)
 
 ```text
-FOR EACH lexicon method m and its column col
-    (VADER, TextBlob, AFINN, Lexicon majority vote):
-    SET test_preds[m] = the test comments' values in col
-    SET cv_scores[m]  = scores(y, data[col])   (on all 500)
+FOR EACH m, col IN [VADER, TextBlob, AFINN, majority vote]:
+    test_preds[m] = test[col]
+    cv_scores[m]  = scores(y, data[col])
 
-SET test_table = scores(test labels, p) FOR EACH method in test_preds, rounded
-SET cv_table   = cv_scores as a table, rounded
-SET best = the model in models with the highest cv_scores F1
+test_table = scores(test.label, p) FOR EACH method
+cv_table   = cv_scores
+best = model with highest cv F1               // Logistic Regression
 
-DISPLAY "=== Held-out test set (n=100) ===" and test_table
-DISPLAY "=== All 500 labelled comments (ML = 5-fold CV) ===" and cv_table
-DISPLAY "Best ML model (cross-validated macro F1):" + best
+SHOW test_table, cv_table, best
 
+WRITE report, test_table, cv_table, best -> outputs/ml_results.txt
 
-OPEN outputs/ml_results.txt for writing:
-    WRITE the title
-    WRITE the number of labelled comments, the train/test sizes and the TF-IDF settings
-    WRITE every text in report
-    WRITE test_table
-    WRITE cv_table
-    WRITE the name of best
-
-
-CREATE a figure
-DRAW the confusion matrix of best's test predictions vs the test labels
-SET the title to "<best> - test set (n=100)"
-SET the x-axis label to "Predicted" and the y-axis label to "Actual (manual label)"
-SAVE the figure as outputs/confusion_matrix.png
-SHOW the figure
-
-DISPLAY "Saved outputs/ml_results.txt and outputs/confusion_matrix.png"
+CONFUSION MATRIX(test.label, test_preds[best])
+SAVE -> outputs/confusion_matrix.png
 ```
 
 ## What it does

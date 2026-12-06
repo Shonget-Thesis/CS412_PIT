@@ -32,38 +32,19 @@ models = {
 ## Pseudocode (plain English)
 
 ```text
-IMPORT the scikit-learn tools:
-    DummyClassifier, TfidfVectorizer, LogisticRegression, MultinomialNB, Pipeline,
-    GridSearchCV, StratifiedKFold, cross_val_predict, train_test_split,
-    and the metric functions
+IMPORT sklearn tools
+SEED = 42
 
-SET SEED = 42   (so every random step gives the same result each run)
+X = data.processed_text
+y = data.label
+train, test = SPLIT data 80/20, stratify = y      // 400 / 100
+cv = StratifiedKFold(5 folds)
+TFIDF = {ngram_range: (1, 2), min_df: 2, sublinear_tf: True}
 
-SET X = data["processed_text"]   (the input)
-SET y = data["label"]            (the correct answer)
-
-SET train, test = SPLIT data into 80% train (400) and 20% test (100),
-                  keeping the same % of each label in both (stratify = y)
-
-SET cv = 5-fold cross-validation, shuffled,
-         keeping the same % of each label in each fold
-
-SET TFIDF = the TF-IDF settings:
-    - ngram_range = (1, 2)   single words AND word pairs
-    - min_df = 2             ignore words found in fewer than 2 comments
-    - sublinear_tf = True    use 1 + log(count) instead of the raw count
-
-
-SET models = a dictionary with two entries:
-
-    "Logistic Regression":
-        - pipeline: TfidfVectorizer(TFIDF) -> LogisticRegression
-                    (class_weight = "balanced", max_iter = 2000)
-        - settings to try: C = 0.3, 1, 3, 10
-
-    "Multinomial Naive Bayes":
-        - pipeline: TfidfVectorizer(TFIDF) -> MultinomialNB
-        - settings to try: alpha = 0.05, 0.1, 0.3, 1.0
+models = {
+    "Logistic Regression":     TFIDF -> LogisticRegression(balanced),  try C = [0.3, 1, 3, 10]
+    "Multinomial Naive Bayes": TFIDF -> MultinomialNB,                 try alpha = [0.05, 0.1, 0.3, 1.0]
+}
 ```
 
 ## What it does

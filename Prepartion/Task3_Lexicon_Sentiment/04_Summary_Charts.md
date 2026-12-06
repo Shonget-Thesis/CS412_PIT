@@ -41,53 +41,21 @@ agree.round(0)
 ## Pseudocode (plain English)
 
 ```text
--- Chart 1: label distribution per lexicon --
+// Chart 1
+FOR EACH m IN [vader, textblob, afinn]:
+    counts = % of each label in m
+    BAR chart(counts, COLORS), % above each bar
+SAVE -> charts/lexicon_distribution.png
 
-CREATE a figure with 3 charts side by side
+// Chart 2
+FOR EACH col IN [vader_compound, textblob_polarity, afinn_score]:
+    HISTOGRAM(col clipped to -20..20, 30 bins), line at 0
+SAVE -> charts/lexicon_score_histograms.png
 
-FOR EACH lexicon m (vader, textblob, afinn) and its chart ax:
-    SET counts = the % of negative, neutral, positive in m's label column
-    DRAW one bar per label in its color (COLORS)
-
-    FOR EACH bar:
-        WRITE its % just above the bar
-
-    SET the chart title to the lexicon name
-    SET the y-axis from 0 to 60
-    HIDE the top and right border lines
-
-SET the first chart's y-axis label to "% of comments"
-SET the figure title to "Sentiment distribution per lexicon (all comments)"
-SAVE the figure as outputs/charts/lexicon_distribution.png
-SHOW the figure
-
-
--- Chart 2: score histograms --
-
-CREATE a figure with 3 charts side by side
-
-FOR EACH score column (vader_compound, textblob_polarity, afinn_score) and its chart ax:
-    LIMIT the scores to between -20 and +20
-        (only changes AFINN, the others are already -1 to +1)
-    DRAW a histogram with 30 bins
-    DRAW a vertical line at 0
-    SET the chart title
-    HIDE the top and right border lines
-
-SET the figure title to "Polarity score distributions"
-SAVE the figure as outputs/charts/lexicon_score_histograms.png
-SHOW the figure
-
-
--- Agreement table --
-
-SET names = vader_label -> "VADER", textblob_label -> "TextBlob", afinn_label -> "AFINN"
-
-SET agree = a table where, FOR EACH pair of lexicons (a, b):
-    cell = % of comments where a's label equals b's label
-
-DISPLAY "How often two lexicons give the same label (%):"
-DISPLAY agree, rounded
+// Agreement table
+names = {vader_label: VADER, textblob_label: TextBlob, afinn_label: AFINN}
+agree[a][b] = % where label a == label b, FOR EACH pair a, b
+SHOW agree
 ```
 
 ## What it does

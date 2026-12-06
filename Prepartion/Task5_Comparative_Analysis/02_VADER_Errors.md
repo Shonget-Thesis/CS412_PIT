@@ -15,17 +15,11 @@ wrong[["text_en", "vader_compound"]].sample(8, random_state=1)
 ## Pseudocode (plain English)
 
 ```text
-SET check = data JOINED with lex's text_en and vader_compound (matched by comment_no)
+check = data + lex.text_en, vader_compound      ON comment_no
+wrong = check WHERE label == "negative" AND vader_label == "positive"
 
-SET wrong = the rows of check where:
-    - label (the manual label) = "negative"
-    - AND vader_label = "positive"
-
-DISPLAY "<number of wrong> of <number of negative> negative comments
-         were scored POSITIVE by VADER"
-    (result: 125 of 365)
-
-DISPLAY 8 random rows of wrong (random_state = 1): text_en and vader_compound
+PRINT len(wrong) of total negative              // 125 of 365
+SHOW 8 random rows of wrong (text_en, vader_compound)
 ```
 
 ## What it does

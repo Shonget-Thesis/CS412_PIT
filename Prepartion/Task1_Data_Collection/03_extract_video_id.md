@@ -47,43 +47,23 @@ print(f"{len(video_ids)} videos:", video_ids)
 ## Pseudocode (plain English)
 
 ```text
-SET VIDEOS = the list of the 10 YouTube links
+VIDEOS = [10 YouTube links]
+MAX_COMMENTS_PER_VIDEO = 1000
+INCLUDE_REPLIES = False
+MIN_TOTAL_COMMENTS = 1000
 
-SET MAX_COMMENTS_PER_VIDEO = 1000   (take at most 1,000 from EACH video)
-SET INCLUDE_REPLIES = False         (do not collect replies)
-SET MIN_TOTAL_COMMENTS = 1000       (minimum for the WHOLE dataset)
-
-
-FUNCTION extract_video_id(value)
-
-    SET patterns = a list of YouTube link patterns:
-        - Regular YouTube URL   (watch?v=ID)
-        - Shortened YouTube URL (youtu.be/ID)
-        - YouTube Shorts URL    (shorts/ID)
-        - Embedded YouTube URL  (embed/ID)
-
-    FOR EACH pattern in patterns:
-        CHECK if value matches the pattern
-
-        IF a match is found:
-            EXTRACT the 11-character video ID
-            RETURN the video ID
-
-    CHECK if value is already an 11-character video ID
-
-    IF it is:
+FUNCTION extract_video_id(value):
+    patterns = [watch?v=, youtu.be/, shorts/, embed/]
+    FOR EACH pattern IN patterns:
+        IF value matches pattern:
+            RETURN the 11-char ID
+    IF value is already an 11-char ID:
         RETURN value
-
-    OTHERWISE:
-        DISPLAY an error because no valid video ID was found
-
+    ERROR "no video ID"
 END FUNCTION
 
-
-SET video_ids = extract_video_id(v) FOR EACH link v in VIDEOS
-REMOVE duplicate IDs from video_ids (keeping the original order)
-
-DISPLAY the number of videos and video_ids
+video_ids = extract_video_id(v) FOR EACH v IN VIDEOS, no duplicates
+PRINT video_ids
 ```
 
 ## What it does

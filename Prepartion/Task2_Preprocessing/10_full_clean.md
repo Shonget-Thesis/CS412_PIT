@@ -18,25 +18,13 @@ def full_clean(text):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION full_clean(text)
-    (used for the ML model)
-
-    SET text = text with every URL, HANDLE and "@user" replaced by a space
-
-    SET text = text with every emoji changed into a word
-        (😂 becomes " emoji_face_with_tears_of_joy ")
-
-    SET text = text in lowercase, with ’ changed to '
-
-    SET text = text with every "n't" changed to " not"
-        (don't becomes do not)
-
-    SET text = text with every character that is NOT a-z, "_" or a space
-               replaced by a space
-        (numbers and punctuation disappear)
-
-    RETURN text with multiple spaces squeezed into one
-
+FUNCTION full_clean(text):                  // for the ML model
+    text = REMOVE URL, HANDLE, "@user"
+    text = emojis -> words                  // 😂 -> emoji_face_with_tears_of_joy
+    text = lowercase, ’ -> '
+    text = "n't" -> " not"                  // don't -> do not
+    text = REMOVE everything except a-z, _ and spaces
+    RETURN text with single spaces
 END FUNCTION
 ```
 

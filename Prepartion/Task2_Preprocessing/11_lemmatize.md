@@ -17,28 +17,13 @@ def lemmatize(tokens):
 ## Pseudocode (plain English)
 
 ```text
-SET LEMMATIZER = a WordNet lemmatizer
-SET POS_MAP = from the first letter of a tag to a WordNet word type:
-    - "J" -> adjective
-    - "V" -> verb
-    - "N" -> noun
-    - "R" -> adverb
+LEMMATIZER = WordNet lemmatizer
+POS_MAP = {J: adjective, V: verb, N: noun, R: adverb}
 
-
-FUNCTION lemmatize(tokens)
-
-    SET tagged = each token paired with its part-of-speech tag
-        (example: ("stopped", "VBD") = past-tense verb)
-
-    SET result = empty list
-
-    FOR EACH word w and its tag in tagged:
-        SET pos = POS_MAP of the tag's first letter (noun if not found)
-        ADD LEMMATIZER.lemmatize(w, pos) to result
-            (stopped -> stop, prices -> price)
-
-    RETURN result
-
+FUNCTION lemmatize(tokens):
+    tagged = POS tag each token             // ("stopped", "VBD")
+    RETURN LEMMATIZER(w, POS_MAP[tag] OR noun) FOR EACH w, tag IN tagged
+                                            // stopped -> stop, prices -> price
 END FUNCTION
 ```
 

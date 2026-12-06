@@ -25,25 +25,19 @@ def comment_row(video_id, item, comment_type):
 ## Pseudocode (plain English)
 
 ```text
-SET HANDLE = a pattern that finds @usernames in text
-    (it ignores timestamps like @2:56)
+HANDLE = pattern for @usernames (not timestamps like @2:56)
 
-
-FUNCTION comment_row(video_id, item, comment_type)
-
-    SET s = item["snippet"]   (where the comment's details are)
-
-    NOTE: the author's name, channel link and profile photo are NEVER read
-
-    RETURN a row with:
-        - "video_id"     = video_id
-        - "comment_id"   = item["id"]  (only used to remove duplicates, never saved)
-        - "type"         = comment_type  ("comment" or "reply")
-        - "published_at" = s["publishedAt"]
-        - "likes"        = s["likeCount"], or 0 if missing
-        - "text"         = s["textOriginal"] (or "" if missing),
-                           with every HANDLE replaced by "@user"
-
+FUNCTION comment_row(video_id, item, comment_type):
+    s = item.snippet
+    // author name / channel / photo are never read
+    RETURN {
+        video_id,
+        comment_id   = item.id        // only for removing duplicates
+        type         = comment_type
+        published_at = s.publishedAt
+        likes        = s.likeCount OR 0
+        text         = s.textOriginal with @usernames -> "@user"
+    }
 END FUNCTION
 ```
 

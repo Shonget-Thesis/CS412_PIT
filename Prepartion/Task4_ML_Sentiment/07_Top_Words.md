@@ -16,12 +16,12 @@ for i, cls in enumerate(lr.named_steps["clf"].classes_):
 ## Pseudocode (plain English)
 
 ```text
-SET lr = fitted["Logistic Regression"]
-SET vocab = the list of words / word pairs from lr's TF-IDF step
+lr = fitted["Logistic Regression"]
+vocab = lr TF-IDF words
 
-FOR EACH label number i and label cls in lr's classes (negative, neutral, positive):
-    SET top = the positions of the 12 highest weights in lr's weights for label i
-    DISPLAY cls + the words in vocab at those positions
+FOR EACH i, cls IN lr.classes:
+    top = 12 highest weights of class i
+    PRINT cls, vocab[top]
 ```
 
 ## What it does

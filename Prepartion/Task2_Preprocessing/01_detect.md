@@ -70,54 +70,33 @@ print(df["language"].value_counts().to_string())
 ## Pseudocode (plain English)
 
 ```text
-SET TAGALOG_WORDS = a set of common Tagalog words (ang, ng, mga, sa, po, ...)
-SET CEBUANO_WORDS = a set of Cebuano-only words (dili, naa, kaayo, ...)
+TAGALOG_WORDS = {ang, ng, mga, sa, po, ...}
+CEBUANO_WORDS = {dili, naa, kaayo, ...}
+LANGUAGES = {language: (short code, NLLB code)}    // e.g. Tagalog: ("tl", "tgl_Latn")
+CEBUANO = ("ceb", "ceb_Latn")
+NO_TEXT = ("none", None)
+detector = lingua detector(LANGUAGES)
 
-SET LANGUAGES = for each language the detector may choose:
-    its short code and its translation-model code
-    (example: Tagalog -> "tl", "tgl_Latn")
-SET CEBUANO = ("ceb", "ceb_Latn")
-SET NO_TEXT = ("none", None)
-
-SET detector = a lingua detector that only chooses between LANGUAGES
-
-
-FUNCTION detect(text)
-
-    IF text has no letters at all (only emojis / numbers):
+FUNCTION detect(text):
+    IF text has no letters:
         RETURN NO_TEXT
-
-    SET top = the detector's most likely language and its confidence
-
-    IF text has no A-Z letters (Chinese, Japanese, Russian, ...):
-        RETURN the codes of top's language
-        (the detector is reliable for these writing systems)
-
-    SET words = the set of all words in text, in lowercase
-
-    IF any of words is in CEBUANO_WORDS:
+    top = detector's best guess + confidence
+    IF text has no A-Z letters:               // Chinese, Japanese, ...
+        RETURN top.language
+    words = lowercase words of text
+    IF words IN CEBUANO_WORDS:
         RETURN CEBUANO
-
-    IF any of words is in TAGALOG_WORDS:
-        RETURN the codes of Tagalog
-        (Taglish also counts as Tagalog)
-
-    IF top's language is NOT English
-       AND top's confidence >= 0.9
-       AND words has 4 or more words:
-        RETURN the codes of top's language
-
-    OTHERWISE:
-        RETURN the codes of English
-
+    IF words IN TAGALOG_WORDS:
+        RETURN Tagalog
+    IF top != English AND top.confidence >= 0.9 AND len(words) >= 4:
+        RETURN top.language
+    RETURN English
 END FUNCTION
 
-
-SET detected = detect(text) FOR EACH comment in df
-SET df["language"]  = the first part of detected   (short code, e.g. "tl")
-SET df["nllb_code"] = the second part of detected  (model code, e.g. "tgl_Latn")
-
-DISPLAY how many comments there are per language
+detected = detect(text) FOR EACH comment IN df
+df.language  = detected[0]
+df.nllb_code = detected[1]
+PRINT count per language
 ```
 
 ## What it does

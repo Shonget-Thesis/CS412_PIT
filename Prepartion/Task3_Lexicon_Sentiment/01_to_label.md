@@ -15,25 +15,15 @@ def to_label(score, threshold=0.0):
 ## Pseudocode (plain English)
 
 ```text
-SET LABELS = ["negative", "neutral", "positive"]
+LABELS = [negative, neutral, positive]
 
-
-FUNCTION to_label(score, threshold = 0.0)
-
-    IF score > threshold:
-        RETURN "positive"
-
-    IF score < -threshold:
-        RETURN "negative"
-
-    OTHERWISE:
-        RETURN "neutral"
-
+FUNCTION to_label(score, threshold = 0):
+    IF score > threshold:  RETURN "positive"
+    IF score < -threshold: RETURN "negative"
+    RETURN "neutral"
 END FUNCTION
 
-
-NOTE: VADER calls to_label(score, 0.05).
-      TextBlob and AFINN use the default threshold 0.
+// VADER: threshold 0.05 | TextBlob, AFINN: 0
 ```
 
 ## What it does

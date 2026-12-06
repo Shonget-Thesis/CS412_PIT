@@ -28,41 +28,20 @@ def translate_pieces(pieces, src_code):
 ## Pseudocode (plain English)
 
 ```text
-IF device is "cuda":
-    SET PIECES_PER_RUN = 32
-OTHERWISE:
-    SET PIECES_PER_RUN = 4
+PIECES_PER_RUN = 32 IF cuda ELSE 4
 
-
-FUNCTION translate_pieces(pieces, src_code)
-
-    SET tokenizer's source language = src_code
-    SET results = empty list
-
-    FOR i = 0, then every PIECES_PER_RUN, up to the number of pieces:
-        SET group = pieces from i to i + PIECES_PER_RUN
-
-        SET inputs = tokenizer(group):
-            - convert the text into numbers (tokens)
-            - pad all pieces to the same length
-            - cut pieces longer than 200 tokens
-            - move them to device
-
-        WITHOUT tracking gradients (no training):
-            SET out = model.generate(inputs) with:
-                - output language forced to English ("eng_Latn")
-                - at most 200 new tokens
-                - beam search with 2 beams
-
-        ADD tokenizer.batch_decode(out) to results
-            (numbers back into English text, without special tokens)
-
+FUNCTION translate_pieces(pieces, src_code):
+    tokenizer.src_lang = src_code
+    results = []
+    FOR EACH group of PIECES_PER_RUN IN pieces:
+        inputs = tokenizer(group)            // text -> tokens, padded, max 200
+        out = model.generate(inputs,
+                  target = English, max 200 tokens, beams = 2)
+        results += decode(out)               // tokens -> English text
     RETURN results
-
 END FUNCTION
 
-
-DISPLAY split_pieces of an example comment
+SHOW split_pieces(example comment)
 ```
 
 ## What it does

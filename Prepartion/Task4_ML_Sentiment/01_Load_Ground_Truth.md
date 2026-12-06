@@ -21,19 +21,16 @@ data["label"].value_counts().to_frame("comments").assign(share=lambda d: (d.comm
 ## Pseudocode (plain English)
 
 ```text
-IF labeled_sample.csv does not exist:
-    DISPLAY "Upload labeled_sample.csv"
-    ASK the user to upload it
+IF labeled_sample.csv missing:
+    UPLOAD it
 
-SET gold = LOAD labeled_sample.csv, keeping only comment_no and label
+gold = LOAD labeled_sample.csv (comment_no, label)
+data = gold
+       + clean.processed_text                                   ON comment_no
+       + lex.vader_label, textblob_label, afinn_label, lexicon_majority   ON comment_no
 
-SET data = gold
-    JOINED with clean's processed_text             (matched by comment_no)
-    JOINED with lex's vader_label, textblob_label,
-           afinn_label and lexicon_majority        (matched by comment_no)
-
-DISPLAY "<number> labelled comments"
-DISPLAY a table: each label, its number of comments, and its share in %
+PRINT len(data)
+SHOW count + % per label
 ```
 
 ## What it does

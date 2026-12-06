@@ -13,18 +13,11 @@ def majority(row):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION majority(row)
-
-    SET votes = COUNT how many times each label appears in
-                [row.vader_label, row.textblob_label, row.afinn_label],
-                most common first
-
-    IF the most common label has 2 or more votes:
-        RETURN that label
-
-    OTHERWISE (all three labels are different):
-        RETURN "neutral"
-
+FUNCTION majority(row):
+    votes = COUNT [row.vader_label, row.textblob_label, row.afinn_label]
+    IF top label has >= 2 votes:
+        RETURN top label
+    RETURN "neutral"                        // all 3 different
 END FUNCTION
 ```
 

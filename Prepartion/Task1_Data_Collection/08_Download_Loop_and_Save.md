@@ -32,48 +32,27 @@ raw.head()
 ## Pseudocode (plain English)
 
 ```text
-SET all_rows = empty list
-
-FOR EACH video_id in video_ids:
-
+all_rows = []
+FOR EACH video_id IN video_ids:
     TRY:
-        SET rows = fetch_comments(video_id, MAX_COMMENTS_PER_VIDEO)
+        rows = fetch_comments(video_id, MAX_COMMENTS_PER_VIDEO)
+    EXCEPT HttpError:
+        PRINT "FAILED" + reason
+        SKIP to next video
+    PRINT video_id, len(rows), title
+    all_rows += rows
 
-    IF YouTube returns an error (HttpError):
-        SET reason = the error's reason (e.g. "commentsDisabled") or its status code
-        DISPLAY "<video_id>: FAILED (<reason>) - comments may be disabled"
-        SKIP to the next video
+raw = TABLE(all_rows)
+REMOVE duplicate comment_id
+raw.comment_no = 0, 1, 2, ...
+raw = KEEP comment_no, video_id, published_at, likes, text   // comment_id dropped
 
-    DISPLAY video_id, the number of rows, and the first 70 characters of its title
-    ADD rows to all_rows
-
-END FOR
-
-
-SET raw = a table made from all_rows
-REMOVE rows that have the same "comment_id"
-RENUMBER the rows from 0
-
-INSERT a first column "comment_no" = 0, 1, 2, ...
-
-KEEP only these columns of raw:
-    - comment_no
-    - video_id
-    - published_at
-    - likes
-    - text
-    ("comment_id" is dropped here, so it is never saved)
-
-SAVE raw as outputs/raw_comments.csv  (utf-8-sig, so Excel shows emojis)
-
-DISPLAY "Collected <number> comments -> outputs/raw_comments.csv"
-
-IF the number of rows >= MIN_TOTAL_COMMENTS:
-    DISPLAY "Minimum of 1,000 reached ✅"
-OTHERWISE:
-    DISPLAY "⚠️ Under 1,000 - add more videos in Step 3"
-
-SHOW the first 5 rows of raw
+SAVE raw -> outputs/raw_comments.csv
+IF len(raw) >= MIN_TOTAL_COMMENTS:
+    PRINT "Minimum reached"
+ELSE:
+    PRINT "Under 1,000"
+SHOW first rows of raw
 ```
 
 ## What it does

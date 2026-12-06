@@ -27,23 +27,11 @@ print("Libraries loaded. GPU available:", torch.cuda.is_available())
 ## Pseudocode (plain English)
 
 ```text
-RUN pip to install:
-    - google-api-python-client
-    - lingua-language-detector
-    - sentencepiece
+INSTALL google-api-python-client, lingua, sentencepiece
+IMPORT json, re, time, pandas, torch, YouTube client, lingua, transformers, os
 
-IMPORT json, re, time
-IMPORT pandas as pd
-IMPORT torch
-IMPORT build and HttpError from the YouTube API client
-IMPORT Language and LanguageDetectorBuilder from lingua
-IMPORT AutoModelForSeq2SeqLM and AutoTokenizer from transformers
-IMPORT os
-
-CREATE the folder "outputs" (no error if it already exists)
-SET pandas to show up to 120 characters per column
-
-DISPLAY "Libraries loaded. GPU available:" + True or False
+CREATE folder "outputs"
+PRINT GPU available?
 ```
 
 ## What it does

@@ -49,47 +49,28 @@ clean.loc[clean["clean_text"].str.contains("emoji_"), ["text_en", "processed_tex
 ## Pseudocode (plain English)
 
 ```text
-SET URL, HANDLE           (patterns, see light_clean)
-SET KEEP = {no, not, nor, never, against, but, very, too, only, don, won}
-SET STOPWORDS = NLTK's English stopwords MINUS the words in KEEP
-    (so "not good" keeps its "not")
-SET LEMMATIZER, POS_MAP   (see lemmatize)
+KEEP = {no, not, nor, never, against, but, very, too, only, don, won}
+STOPWORDS = NLTK English stopwords - KEEP
 
-(light_clean, full_clean and lemmatize are defined here)
+clean = COPY final (comment_no, video_id, text_en)
+clean.lexicon_text   = light_clean(text_en)          // -> lexicons
+clean.clean_text     = full_clean(text_en)
+clean.tokens         = word_tokenize(clean_text)
+clean.tokens_no_stop = tokens NOT IN STOPWORDS AND len > 1
+clean.lemmas         = lemmatize(tokens_no_stop)
+clean.processed_text = JOIN lemmas                   // -> ML model
+clean.n_tokens       = len(lemmas)
+clean = rows WHERE lexicon_text not empty
 
+out = COPY clean, word lists -> text
+SAVE out -> outputs/cleaned_comments.csv
 
-SET clean = a copy of final with the columns comment_no, video_id, text_en
+// cell 30
+example = a comment with 8-14 lemmas
+SHOW example at every stage
 
-FOR EACH comment in clean:
-    SET lexicon_text   = light_clean(text_en)               -> for the lexicons
-    SET clean_text     = full_clean(text_en)
-    SET tokens         = SPLIT clean_text into words (word_tokenize)
-    SET tokens_no_stop = the tokens NOT in STOPWORDS and longer than 1 letter
-    SET lemmas         = lemmatize(tokens_no_stop)
-    SET processed_text = lemmas joined with spaces          -> for the ML model
-    SET n_tokens       = the number of lemmas
-
-SET clean = only the comments whose lexicon_text is not empty
-RENUMBER the rows from 0
-
-
-SET out = a copy of clean
-
-FOR EACH column in [tokens, tokens_no_stop, lemmas]:
-    CHANGE the word lists into text joined with spaces
-
-SAVE out as outputs/cleaned_comments.csv
-DISPLAY "Saved <number> comments -> outputs/cleaned_comments.csv"
-
-
-(cell 30)
-SET example = the 4th comment that has between 8 and 14 lemmas
-DISPLAY a table showing example at every stage:
-    original, cleaned, tokens, stopwords removed, lemmatized
-
-(cell 31)
-DISPLAY the first 5 comments whose clean_text contains "emoji_"
-    (columns text_en and processed_text)
+// cell 31
+SHOW 5 comments containing "emoji_"
 ```
 
 ## What it does

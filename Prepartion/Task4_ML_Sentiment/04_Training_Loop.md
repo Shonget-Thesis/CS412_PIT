@@ -23,35 +23,18 @@ for name, (pipe, grid) in models.items():
 ## Pseudocode (plain English)
 
 ```text
-SET fitted = empty dictionary       (the trained models)
-SET test_preds = empty dictionary   (predictions on the test set)
-SET cv_scores = empty dictionary    (scores on all 500)
-SET report = empty list             (text reports)
+fitted, test_preds, cv_scores, report = {}, {}, {}, []
 
-SET test_preds["Majority baseline"] =
-    TRAIN a DummyClassifier that always predicts the most common label,
-    then PREDICT the test comments with it
+test_preds["Majority baseline"] = always predict most common label ON test
 
-
-FOR EACH name, (pipe, grid) in models:
-
-    SET search = GridSearchCV(pipe, grid, scored by macro F1, using cv)
-    TRAIN search on the train comments
-        (it tries every setting in grid with 5-fold CV,
-         then retrains the best one on all 400 train comments)
-
-    SET fitted[name] = the best trained model
-    SET test_preds[name] = fitted[name]'s predictions on the test comments
-
-    SET cv_scores[name] = scores(y, cross_val_predict(fitted[name], X, y, cv))
-        (each of the 500 comments is predicted by a model that did not see it)
-
-    SET text = name + the best settings + the classification report
-               (precision, recall, F1 for each label on the test set)
-    ADD text to report
-    DISPLAY text
-
-END FOR
+FOR EACH name, (pipe, grid) IN models:
+    search = GridSearchCV(pipe, grid, macro F1, cv).FIT(train)   // tries every C / alpha
+    fitted[name] = search.best model
+    test_preds[name] = fitted[name].PREDICT(test)
+    cv_scores[name] = scores(y, cross_val_predict(fitted[name], X, y))   // all 500
+    text = name + best params + classification report
+    report += text
+    PRINT text
 ```
 
 ## What it does

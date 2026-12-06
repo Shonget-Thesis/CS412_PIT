@@ -13,19 +13,9 @@ def scores(y_true, y_pred):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION scores(y_true, y_pred)
-
-    SET p, r, f = the precision, recall and F1 of y_pred compared with y_true:
-        - calculated for each label (negative, neutral, positive)
-        - then averaged with each label counting equally ("macro")
-        - a label that is never predicted counts as 0
-
-    RETURN:
-        - "accuracy"  = the % of y_pred that equal y_true
-        - "precision" = p
-        - "recall"    = r
-        - "f1"        = f
-
+FUNCTION scores(y_true, y_pred):
+    p, r, f = macro precision, recall, F1 (average of the 3 labels)
+    RETURN {accuracy, precision: p, recall: r, f1: f}
 END FUNCTION
 ```
 

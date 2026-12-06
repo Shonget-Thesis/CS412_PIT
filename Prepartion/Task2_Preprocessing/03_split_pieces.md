@@ -33,44 +33,27 @@ def split_pieces(text):
 ## Pseudocode (plain English)
 
 ```text
-SET MAX_PIECE_CHARS = 200
+MAX_PIECE_CHARS = 200
 
+FUNCTION split_pieces(text):
+    letters = letters in text
+    IF > 70% of letters are CAPS:
+        text = lowercase(text)
 
-FUNCTION split_pieces(text)
+    sentences = SPLIT text at . ! ? … or new line
+    sentences = only sentences with letters
 
-    SET letters = every letter in text
-
-    IF letters is not empty
-       AND more than 70% of letters are capitals:
-        SET text = text in lowercase
-        (ALL-CAPS translates badly)
-
-    SET sentences = text SPLIT after . ! ? … or at new lines, each trimmed
-    SET sentences = only the sentences that contain a letter,
-                    with extra spaces squeezed
-
-    SET pieces = empty list
-
-    FOR EACH sentence s in sentences:
-
-        WHILE s is longer than MAX_PIECE_CHARS:
-            SET cut = position of the last comma or space before character 200
-            IF cut is 50 or less:
-                SET cut = MAX_PIECE_CHARS
-            ADD s up to cut to pieces
-            SET s = the rest of s after cut
-
-        IF pieces is not empty AND the last piece is shorter than 20 characters:
-            JOIN s onto the last piece
-            (short bits translate better with context)
-        OTHERWISE IF s is not empty:
-            ADD s to pieces
-
-    IF pieces is empty:
-        RETURN [ text with extra spaces squeezed ]
-
-    RETURN pieces
-
+    pieces = []
+    FOR EACH s IN sentences:
+        WHILE len(s) > MAX_PIECE_CHARS:
+            cut = last comma/space before 200 (or 200 if <= 50)
+            pieces += s[:cut]
+            s = s[cut:]
+        IF last piece < 20 chars:
+            last piece += s            // glue short bits
+        ELSE IF s:
+            pieces += s
+    RETURN pieces OR [text]
 END FUNCTION
 ```
 

@@ -37,30 +37,20 @@ print(f"{len(final):,} comments ready for preprocessing")
 ## Pseudocode (plain English)
 
 ```text
-RUN pip to install: vaderSentiment, textblob, afinn, emoji, nltk
+INSTALL vaderSentiment, textblob, afinn, emoji, nltk
+IMPORT os, numpy, pandas, matplotlib, nltk, emoji, re, stopwords, wordnet, WordNetLemmatizer
 
-IMPORT os, numpy, pandas, matplotlib, nltk, emoji, re
-IMPORT stopwords and wordnet from nltk
-IMPORT WordNetLemmatizer from nltk
+FOR EACH pkg IN [punkt, stopwords, wordnet, omw-1.4, POS taggers]:
+    DOWNLOAD pkg
+CREATE folder "outputs/charts"
 
-FOR EACH pkg in [punkt, punkt_tab, stopwords, wordnet, omw-1.4, the two POS taggers]:
-    DOWNLOAD pkg quietly
+IF final not defined:                       // Steps 1-10 skipped
+    IF translated_comments.csv missing:
+        UPLOAD it
+    final = LOAD translated_comments.csv
 
-CREATE the folder outputs/charts (no error if it already exists)
-SET pandas to show up to 120 characters per column
-
-IF the variable final does not exist (Steps 1-10 were skipped):
-
-    IF outputs/translated_comments.csv does not exist:
-        DISPLAY "Upload translated_comments.csv"
-        ASK the user to upload the file
-        MOVE it to outputs/translated_comments.csv
-
-    SET final = LOAD outputs/translated_comments.csv
-
-SET final["text_en"] = text_en with missing values replaced by "", as strings
-
-DISPLAY "<number> comments ready for preprocessing"
+final.text_en = text_en, missing -> ""
+PRINT len(final)
 ```
 
 ## What it does

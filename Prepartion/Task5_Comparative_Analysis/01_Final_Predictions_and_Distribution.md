@@ -37,43 +37,22 @@ pct.round(1)
 ## Pseudocode (plain English)
 
 ```text
-SET final_model = fitted[best] RETRAINED on all 500 labelled comments (X, y)
+final_model = fitted[best].FIT(X, y)              // retrain on all 500
 
-SET pred = a copy of clean with the columns comment_no, video_id, text_en
-SET pred["ml_label"] = final_model's prediction for every comment's processed_text
-SAVE pred as outputs/ml_predictions.csv
+pred = COPY clean (comment_no, video_id, text_en)
+pred.ml_label = final_model.PREDICT(clean.processed_text)   // every comment
+SAVE pred -> outputs/ml_predictions.csv
 
+dists = {Manual labels: gold.label, VADER, TextBlob, AFINN, ML: pred.ml_label}
+pct = % of each label per source
 
-SET dists = the label column of each source:
-    - "Manual labels (500)"       = gold's labels
-    - "VADER", "TextBlob", "AFINN" = lex's label columns
-    - "ML (Logistic)"             = pred's ml_label
-
-SET pct = a table of the % of negative, neutral, positive for each source
-    (0 where a label never appears)
-
-
-CREATE a figure
-SET left = 0 for every source   (where the next part of each bar starts)
-
-FOR EACH label lab (negative, neutral, positive):
-    DRAW one horizontal bar part per source:
-        width = pct of lab, starting at left, in lab's color
-
-    FOR EACH source:
-        IF the part is at least 6% wide:
-            WRITE its % in the middle of the part
-            (white text, except black on the gray neutral part)
-
-    INCREASE left by pct of lab
-
-PUT the first source at the top
-SET the x-axis from 0 to 100 and label it "% of comments"
-SET the title, put the legend below the chart, hide the top and right border lines
-SAVE the figure as outputs/charts/sentiment_distribution.png
-SHOW the figure
-
-DISPLAY pct, rounded
+left = 0
+FOR EACH lab IN LABELS:
+    STACKED BAR(pct[lab], start = left, color = COLORS[lab])
+    WRITE % inside IF >= 6
+    left += pct[lab]
+SAVE -> charts/sentiment_distribution.png
+SHOW pct
 ```
 
 ## What it does

@@ -29,34 +29,24 @@ print(f"Finished in {(time.time() - start) / 60:.1f} minutes")
 ## Pseudocode (plain English)
 
 ```text
-SET needs_translation = True for each comment whose language is NOT "en" and NOT "none"
-SET todo = the text and nllb_code of those comments, each unique text only once
-DISPLAY "Translating <number> comments..."
+needs_translation = language NOT IN ("en", "none")
+todo = unique texts that need translation
+PRINT len(todo)
 
-SET translations = empty dictionary
-SET start = the current time
-
-FOR EACH src_code and its group of comments in todo (grouped by nllb_code):
-
-    SET texts = the list of comment texts in the group
-    SET pieces = empty list
-    SET owners = empty list
-
-    FOR EACH comment t in texts:
-        FOR EACH piece p in split_pieces(t):
-            ADD p to pieces
-            ADD t to owners   (remember which comment p came from)
-
-    SET english = translate_pieces(pieces, src_code)
-
-    FOR EACH comment t in texts:
-        SET translations[t] = JOIN with spaces every English piece whose owner is t
-
-    DISPLAY "<src_code>: <number> comments done (<seconds>s)"
-
-END FOR
-
-DISPLAY "Finished in <minutes> minutes"
+translations = {}
+start = now
+FOR EACH src_code, group IN todo GROUPED BY nllb_code:
+    texts = group.text
+    pieces, owners = [], []
+    FOR EACH t IN texts:
+        FOR EACH p IN split_pieces(t):
+            pieces += p
+            owners += t                  // which comment p belongs to
+    english = translate_pieces(pieces, src_code)
+    FOR EACH t IN texts:
+        translations[t] = JOIN english pieces where owner == t
+    PRINT src_code, len(texts), time
+PRINT total time
 ```
 
 ## What it does

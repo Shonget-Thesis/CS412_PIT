@@ -18,22 +18,13 @@ def light_clean(text):
 ## Pseudocode (plain English)
 
 ```text
-SET URL    = a pattern that finds web links (http..., www...)
-SET HANDLE = a pattern that finds @usernames
+URL    = pattern for links
+HANDLE = pattern for @usernames
 
-
-FUNCTION light_clean(text)
-    (used for the lexicons)
-
-    SET text = text with every URL replaced by a space
-    SET text = text with every HANDLE replaced by a space
-    SET text = text with "@user" replaced by a space
-
-    RETURN text with multiple spaces squeezed into one
-
-    NOTE: capitals, punctuation (!!!) and emojis are kept,
-          because VADER uses them to measure intensity
-
+FUNCTION light_clean(text):                 // for the lexicons
+    text = REMOVE URL, HANDLE, "@user"
+    RETURN text with single spaces
+    // keeps CAPS, !!! and emojis (VADER uses them)
 END FUNCTION
 ```
 
