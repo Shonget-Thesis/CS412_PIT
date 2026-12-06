@@ -13,27 +13,9 @@ def scores(y_true, y_pred):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION scores(y_true, y_pred)
-
-    FOR EACH label (negative, neutral, positive):
-        CALCULATE precision:
-            of the comments predicted as this label, how many were correct?
-
-        CALCULATE recall:
-            of the comments that really have this label, how many were found?
-
-        CALCULATE F1:
-            the balance between precision and recall
-
-    CALCULATE the macro average:
-        the simple average of the 3 labels
-        (each label counts equally, no matter how many comments it has)
-
-    CALCULATE accuracy:
-        the % of all predictions that were correct
-
-    RETURN accuracy, precision, recall, and F1
-
+FUNCTION scores(y_true, y_pred):
+    p, r, f = macro precision, recall, F1 (average of the 3 labels)
+    RETURN {accuracy, precision: p, recall: r, f1: f}
 END FUNCTION
 ```
 

@@ -49,44 +49,28 @@ clean.loc[clean["clean_text"].str.contains("emoji_"), ["text_en", "processed_tex
 ## Pseudocode (plain English)
 
 ```text
-CREATE a list of words to KEEP even though they are stopwords:
-    - no, not, nor, never, against, but, very, too, only, don, won
-    (these change the meaning of the sentiment)
+KEEP = {no, not, nor, never, against, but, very, too, only, don, won}
+STOPWORDS = NLTK English stopwords - KEEP
 
-CREATE the stopword list:
-    NLTK's English stopwords, MINUS the words to keep
+clean = COPY final (comment_no, video_id, text_en)
+clean.lexicon_text   = light_clean(text_en)          // -> lexicons
+clean.clean_text     = full_clean(text_en)
+clean.tokens         = word_tokenize(clean_text)
+clean.tokens_no_stop = tokens NOT IN STOPWORDS AND len > 1
+clean.lemmas         = lemmatize(tokens_no_stop)
+clean.processed_text = JOIN lemmas                   // -> ML model
+clean.n_tokens       = len(lemmas)
+clean = rows WHERE lexicon_text not empty
 
+out = COPY clean, word lists -> text
+SAVE out -> outputs/cleaned_comments.csv
 
-FOR EACH comment (English text):
+// cell 30
+example = a comment with 8-14 lemmas
+SHOW example at every stage
 
-    STEP 1: lexicon_text   = light_clean(text)
-            (for the lexicons)
-
-    STEP 2: clean_text     = full_clean(text)
-
-    STEP 3: tokens         = SPLIT clean_text into words
-
-    STEP 4: tokens_no_stop = tokens WITHOUT stopwords and 1-letter words
-
-    STEP 5: lemmas         = lemmatize(tokens_no_stop)
-
-    STEP 6: processed_text = JOIN the lemmas with spaces
-            (for the machine learning model)
-
-    COUNT how many lemmas the comment has
-
-END FOR
-
-REMOVE comments that became empty after cleaning
-
-CHANGE the word lists into normal text
-SAVE everything as outputs/cleaned_comments.csv
-
-
-(cell 30) PICK one example comment
-          DISPLAY it at every stage (for the presentation slide)
-
-(cell 31) DISPLAY 5 comments whose emojis were changed into words
+// cell 31
+SHOW 5 comments containing "emoji_"
 ```
 
 ## What it does

@@ -37,33 +37,20 @@ print(f"{len(final):,} comments ready for preprocessing")
 ## Pseudocode (plain English)
 
 ```text
-INSTALL the NLP libraries:
-    - vaderSentiment, textblob, afinn (the three lexicons)
-    - emoji (to turn emojis into words)
-    - nltk (for tokenizing, stopwords, and lemmatizing)
+INSTALL vaderSentiment, textblob, afinn, emoji, nltk
+IMPORT os, numpy, pandas, matplotlib, nltk, emoji, re, stopwords, wordnet, WordNetLemmatizer
 
-LOAD the libraries
+FOR EACH pkg IN [punkt, stopwords, wordnet, omw-1.4, POS taggers]:
+    DOWNLOAD pkg
+CREATE folder "outputs/charts"
 
-DOWNLOAD the NLTK data files:
-    - the tokenizer
-    - the stopword list
-    - the WordNet dictionary (for lemmatizing)
-    - the part-of-speech tagger
+IF final not defined:                       // Steps 1-10 skipped
+    IF translated_comments.csv missing:
+        UPLOAD it
+    final = LOAD translated_comments.csv
 
-CREATE the folder outputs/charts
-
-IF the translated comments are not loaded yet
-   (Tasks 1 and 2 were skipped):
-
-    IF the file translated_comments.csv does not exist:
-        ASK the user to upload it
-
-    LOAD translated_comments.csv
-
-MAKE SURE every English text is a string
-    (replace missing text with an empty string)
-
-DISPLAY how many comments are ready
+final.text_en = text_en, missing -> ""
+PRINT len(final)
 ```
 
 ## What it does

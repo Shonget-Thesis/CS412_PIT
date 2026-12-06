@@ -41,38 +41,21 @@ agree.round(0)
 ## Pseudocode (plain English)
 
 ```text
-CHART 1: Sentiment distribution per lexicon
+// Chart 1
+FOR EACH m IN [vader, textblob, afinn]:
+    counts = % of each label in m
+    BAR chart(counts, COLORS), % above each bar
+SAVE -> charts/lexicon_distribution.png
 
-    CREATE 3 charts side by side
+// Chart 2
+FOR EACH col IN [vader_compound, textblob_polarity, afinn_score]:
+    HISTOGRAM(col clipped to -20..20, 30 bins), line at 0
+SAVE -> charts/lexicon_score_histograms.png
 
-    FOR EACH lexicon (VADER, TextBlob, AFINN):
-        COUNT the % of negative, neutral, and positive comments
-        DRAW one bar per label in its color
-        WRITE the % above each bar
-
-    SAVE the chart as charts/lexicon_distribution.png
-
-
-CHART 2: Score distributions
-
-    CREATE 3 charts side by side
-
-    FOR EACH score (VADER compound, TextBlob polarity, AFINN score):
-        IF it is AFINN:
-            LIMIT the scores to between -20 and +20 (easier to read)
-
-        DRAW a histogram (how many comments got each score)
-        DRAW a vertical line at 0
-
-    SAVE the chart as charts/lexicon_score_histograms.png
-
-
-TABLE: Agreement between lexicons
-
-    FOR EACH pair of lexicons:
-        CALCULATE the % of comments where both give the same label
-
-    DISPLAY the agreement table
+// Agreement table
+names = {vader_label: VADER, textblob_label: TextBlob, afinn_label: AFINN}
+agree[a][b] = % where label a == label b, FOR EACH pair a, b
+SHOW agree
 ```
 
 ## What it does

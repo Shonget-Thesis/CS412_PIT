@@ -20,15 +20,11 @@ plt.show()
 ## Pseudocode (plain English)
 
 ```text
-GET all methods except the baseline (6 methods)
+names = test_preds WITHOUT "Majority baseline"     // 6 methods
 
-CREATE a grid of charts: 2 rows, 3 columns
-
-FOR EACH method:
-    DRAW its confusion matrix on the 100 test comments
-    SET the title to the method name and its macro F1
-
-SAVE the grid as charts/confusion_matrices_all_methods.png
+FOR EACH n IN names:
+    CONFUSION MATRIX(test.label, test_preds[n]), title = n + macro F1
+SAVE -> charts/confusion_matrices_all_methods.png
 ```
 
 ## What it does

@@ -13,19 +13,11 @@ def majority(row):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION majority(row)
-
-    COUNT the votes from the three lexicons:
-        - VADER's label
-        - TextBlob's label
-        - AFINN's label
-
-    IF the most common label has at least 2 votes:
-        RETURN that label
-
-    OTHERWISE (all three labels are different):
-        RETURN "neutral"
-
+FUNCTION majority(row):
+    votes = COUNT [row.vader_label, row.textblob_label, row.afinn_label]
+    IF top label has >= 2 votes:
+        RETURN top label
+    RETURN "neutral"                        // all 3 different
 END FUNCTION
 ```
 

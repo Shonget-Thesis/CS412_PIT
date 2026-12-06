@@ -53,44 +53,37 @@ lex[["text_en", "vader_compound", "vader_label", "textblob_polarity", "textblob_
 ## Pseudocode (plain English)
 
 ```text
-LOAD the three lexicons: VADER, TextBlob, AFINN
+IMPORT VADER, TextBlob, AFINN
+LABELS = [negative, neutral, positive]
+COLORS = {negative: red, neutral: gray, positive: blue}
 
-SET the chart colors:
-    - red for negative
-    - gray for neutral
-    - blue for positive
+vader = VADER analyzer
+afinn = AFINN (with emoticons)
+lex = COPY clean (comment_no, video_id, text_en, lexicon_text)
 
+// VADER
+v = vader.polarity_scores(lexicon_text)
+lex.vader_neg, vader_neu, vader_pos, vader_compound = v
+lex.vader_label = to_label(vader_compound, 0.05)
 
-FOR EACH comment (lightly cleaned English text):
+// TextBlob
+blobs = TextBlob(lexicon_text)
+lex.textblob_polarity     = blobs.polarity       // -1 to +1
+lex.textblob_subjectivity = blobs.subjectivity   // 0 to 1
+lex.textblob_label        = to_label(textblob_polarity)
 
-    VADER:
-        GET the negative, neutral, and positive proportions
-        GET the compound score (from -1 to +1)
-        LABEL it using to_label(compound, 0.05)
+// AFINN
+lex.afinn_score = afinn.score(lexicon_text)
+lex.afinn_label = to_label(afinn_score)
 
-    TextBlob:
-        GET the polarity score (from -1 to +1)
-        GET the subjectivity score (0 = fact, 1 = opinion)
-        LABEL it using to_label(polarity)
+lex.lexicon_majority = majority(row) FOR EACH row
 
-    AFINN:
-        GET the total of all word scores
-        LABEL it using to_label(score)
+SAVE lex -> outputs/lexicon_results.csv
+dist = % of each label per method
+SHOW dist
 
-    MAJORITY VOTE:
-        LABEL it using majority (the label at least 2 lexicons agree on)
-
-END FOR
-
-SAVE all scores and labels as outputs/lexicon_results.csv
-
-CREATE a table showing the % of negative, neutral, and positive
-    for each method
-
-DISPLAY the table
-
-
-(cell 35) DISPLAY 8 random comments with all their scores (for the slide)
+// cell 35
+SHOW 8 random rows with all scores
 ```
 
 ## What it does

@@ -21,20 +21,16 @@ data["label"].value_counts().to_frame("comments").assign(share=lambda d: (d.comm
 ## Pseudocode (plain English)
 
 ```text
-IF the file labeled_sample.csv does not exist:
-    ASK the user to upload it
+IF labeled_sample.csv missing:
+    UPLOAD it
 
-LOAD the 500 manual labels (comment number and label)
+gold = LOAD labeled_sample.csv (comment_no, label)
+data = gold
+       + clean.processed_text                                   ON comment_no
+       + lex.vader_label, textblob_label, afinn_label, lexicon_majority   ON comment_no
 
-JOIN the labels with the cleaned text (processed_text),
-    matching them by comment number
-
-JOIN the result with the four lexicon labels,
-    matching them by comment number
-
-DISPLAY "500 labelled comments"
-
-DISPLAY how many comments are negative, neutral, and positive, and their %
+PRINT len(data)
+SHOW count + % per label
 ```
 
 ## What it does

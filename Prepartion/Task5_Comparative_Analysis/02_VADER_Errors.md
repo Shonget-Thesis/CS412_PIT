@@ -15,16 +15,11 @@ wrong[["text_en", "vader_compound"]].sample(8, random_state=1)
 ## Pseudocode (plain English)
 
 ```text
-JOIN the labelled comments with their English text and VADER score
+check = data + lex.text_en, vader_compound      ON comment_no
+wrong = check WHERE label == "negative" AND vader_label == "positive"
 
-FIND the comments where:
-    - the human label is NEGATIVE
-    - BUT VADER's label is POSITIVE
-
-DISPLAY how many there are
-    (result: 125 of 365 negative comments)
-
-DISPLAY 8 random examples with their VADER score
+PRINT len(wrong) of total negative              // 125 of 365
+SHOW 8 random rows of wrong (text_en, vader_compound)
 ```
 
 ## What it does

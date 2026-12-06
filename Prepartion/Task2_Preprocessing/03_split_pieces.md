@@ -33,43 +33,27 @@ def split_pieces(text):
 ## Pseudocode (plain English)
 
 ```text
-SET the longest allowed piece to 200 characters
+MAX_PIECE_CHARS = 200
 
+FUNCTION split_pieces(text):
+    letters = letters in text
+    IF > 70% of letters are CAPS:
+        text = lowercase(text)
 
-FUNCTION split_pieces(text)
+    sentences = SPLIT text at . ! ? … or new line
+    sentences = only sentences with letters
 
-    GET all the letters in the text
-
-    IF more than 70% of the letters are capital letters:
-        CHANGE the text to lowercase
-        (shouting in ALL CAPS translates badly)
-
-    SPLIT the text into sentences at . ! ? … or new lines
-
-    REMOVE sentences that have no letters (emoji-only parts)
-
-    CREATE an empty list of pieces
-
-    FOR EACH sentence:
-
-        WHILE the sentence is longer than 200 characters:
-            FIND the last comma or space before character 200
-            CUT the sentence there
-            ADD the first part to the list of pieces
-            CONTINUE with the remaining part
-
-        IF the previous piece is very short (under 20 characters):
-            JOIN this sentence to the previous piece
-            (short parts translate better with context)
-
-        OTHERWISE:
-            ADD the sentence to the list as a new piece
-
-    IF the list is empty:
-        RETURN the whole text as one piece
-
-    RETURN the list of pieces
-
+    pieces = []
+    FOR EACH s IN sentences:
+        WHILE len(s) > MAX_PIECE_CHARS:
+            cut = last comma/space before 200 (or 200 if <= 50)
+            pieces += s[:cut]
+            s = s[cut:]
+        IF last piece < 20 chars:
+            last piece += s            // glue short bits
+        ELSE IF s:
+            pieces += s
+    RETURN pieces OR [text]
 END FUNCTION
 ```
 

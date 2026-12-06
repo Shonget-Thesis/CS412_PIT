@@ -32,42 +32,27 @@ raw.head()
 ## Pseudocode (plain English)
 
 ```text
-CREATE an empty list for all comments
+all_rows = []
+FOR EACH video_id IN video_ids:
+    TRY:
+        rows = fetch_comments(video_id, MAX_COMMENTS_PER_VIDEO)
+    EXCEPT HttpError:
+        PRINT "FAILED" + reason
+        SKIP to next video
+    PRINT video_id, len(rows), title
+    all_rows += rows
 
-FOR EACH video:
-    TRY to collect its comments using fetch_comments (up to 1,000)
+raw = TABLE(all_rows)
+REMOVE duplicate comment_id
+raw.comment_no = 0, 1, 2, ...
+raw = KEEP comment_no, video_id, published_at, likes, text   // comment_id dropped
 
-    IF YouTube returns an error (for example, comments are turned off):
-        DISPLAY "FAILED" and the reason
-        SKIP this video and continue with the next one
-
-    DISPLAY how many comments were collected and the video title
-    ADD the comments to the list
-
-END FOR
-
-CREATE a table from all collected comments
-
-REMOVE duplicate comments (same comment ID)
-
-ADD a column "comment_no" numbered 0, 1, 2, ...
-    (our own anonymous number for each comment)
-
-KEEP only these columns:
-    - comment_no
-    - video_id
-    - published_at
-    - likes
-    - text
-    (the comment ID is dropped here, so it is never saved)
-
-SAVE the table as outputs/raw_comments.csv
-
-IF there are at least 1,000 comments:
-    DISPLAY "Minimum of 1,000 reached"
-
-OTHERWISE:
-    DISPLAY a warning to add more videos
+SAVE raw -> outputs/raw_comments.csv
+IF len(raw) >= MIN_TOTAL_COMMENTS:
+    PRINT "Minimum reached"
+ELSE:
+    PRINT "Under 1,000"
+SHOW first rows of raw
 ```
 
 ## What it does

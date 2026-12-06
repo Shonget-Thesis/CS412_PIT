@@ -37,28 +37,22 @@ pct.round(1)
 ## Pseudocode (plain English)
 
 ```text
-RETRAIN the best model (Logistic Regression) on ALL 500 labelled comments
+final_model = fitted[best].FIT(X, y)              // retrain on all 500
 
-PREDICT the label of EVERY comment (about 2,988)
+pred = COPY clean (comment_no, video_id, text_en)
+pred.ml_label = final_model.PREDICT(clean.processed_text)   // every comment
+SAVE pred -> outputs/ml_predictions.csv
 
-SAVE the predictions as outputs/ml_predictions.csv
+dists = {Manual labels: gold.label, VADER, TextBlob, AFINN, ML: pred.ml_label}
+pct = % of each label per source
 
-
-FOR EACH source (manual labels, VADER, TextBlob, AFINN, ML model):
-    CALCULATE the % of negative, neutral, and positive comments
-
-
-DRAW one horizontal bar per source, split into three colored parts:
-    - red part   = % negative
-    - gray part  = % neutral
-    - blue part  = % positive
-
-    IF a part is at least 6% wide:
-        WRITE its % inside it
-
-SAVE the chart as charts/sentiment_distribution.png
-
-DISPLAY the % table
+left = 0
+FOR EACH lab IN LABELS:
+    STACKED BAR(pct[lab], start = left, color = COLORS[lab])
+    WRITE % inside IF >= 6
+    left += pct[lab]
+SAVE -> charts/sentiment_distribution.png
+SHOW pct
 ```
 
 ## What it does

@@ -16,22 +16,12 @@ print(f"Model loaded on {device.upper()}")
 ## Pseudocode (plain English)
 
 ```text
-SET the model name to Meta's NLLB-200 translation model
+MODEL_NAME = "facebook/nllb-200-distilled-600M"
+device = "cuda" IF GPU ELSE "cpu"
 
-IF a GPU is available:
-    USE the GPU
-
-OTHERWISE:
-    USE the CPU
-
-DOWNLOAD and LOAD the tokenizer
-    (it converts text into numbers the model understands, and back)
-
-DOWNLOAD and LOAD the translation model
-MOVE the model to the GPU or CPU
-SET the model to "use only" mode (no training)
-
-DISPLAY where the model is running (GPU or CPU)
+tokenizer = LOAD tokenizer(MODEL_NAME)
+model = LOAD model(MODEL_NAME) -> device, eval mode
+PRINT device
 ```
 
 ## What it does

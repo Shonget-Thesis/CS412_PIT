@@ -32,37 +32,19 @@ models = {
 ## Pseudocode (plain English)
 
 ```text
-LOAD the scikit-learn tools
+IMPORT sklearn tools
+SEED = 42
 
-SET the random seed to 42
-    (so the results are the same every time)
+X = data.processed_text
+y = data.label
+train, test = SPLIT data 80/20, stratify = y      // 400 / 100
+cv = StratifiedKFold(5 folds)
+TFIDF = {ngram_range: (1, 2), min_df: 2, sublinear_tf: True}
 
-SET X = the cleaned text (the input)
-SET y = the manual label (the correct answer)
-
-SPLIT the 500 comments into:
-    - 80% for training (400 comments)
-    - 20% for testing (100 comments)
-    (both parts keep the same % of each label)
-
-PREPARE 5-fold cross-validation
-    (also keeping the same % of each label in each fold)
-
-SET the TF-IDF settings:
-    - use single words AND pairs of words
-    - ignore words that appear in fewer than 2 comments
-    - use the log of word counts (so repeated words don't dominate)
-
-
-CREATE MODEL 1: Logistic Regression
-    - Step 1: turn text into TF-IDF numbers
-    - Step 2: Logistic Regression (gives extra weight to rare labels)
-    - Settings to try: C = 0.3, 1, 3, 10
-
-CREATE MODEL 2: Multinomial Naive Bayes
-    - Step 1: turn text into TF-IDF numbers
-    - Step 2: Naive Bayes
-    - Settings to try: alpha = 0.05, 0.1, 0.3, 1.0
+models = {
+    "Logistic Regression":     TFIDF -> LogisticRegression(balanced),  try C = [0.3, 1, 3, 10]
+    "Multinomial Naive Bayes": TFIDF -> MultinomialNB,                 try alpha = [0.05, 0.1, 0.3, 1.0]
+}
 ```
 
 ## What it does

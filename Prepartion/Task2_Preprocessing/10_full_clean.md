@@ -18,27 +18,13 @@ def full_clean(text):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION full_clean(text)
-    (used for the machine learning model)
-
-    REMOVE all web links and @usernames
-
-    CHANGE every emoji into a word
-        (example: 😂 becomes emoji_face_with_tears_of_joy)
-
-    CHANGE all letters to lowercase
-    CHANGE curly apostrophes (’) into straight ones (')
-
-    CHANGE "n't" into " not"
-        (example: don't becomes do not)
-
-    REMOVE everything that is not a letter, an underscore, or a space
-        (numbers and punctuation disappear)
-
-    REPLACE multiple spaces with a single space
-
-    RETURN the cleaned text
-
+FUNCTION full_clean(text):                  // for the ML model
+    text = REMOVE URL, HANDLE, "@user"
+    text = emojis -> words                  // 😂 -> emoji_face_with_tears_of_joy
+    text = lowercase, ’ -> '
+    text = "n't" -> " not"                  // don't -> do not
+    text = REMOVE everything except a-z, _ and spaces
+    RETURN text with single spaces
 END FUNCTION
 ```
 
