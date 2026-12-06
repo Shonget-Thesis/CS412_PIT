@@ -18,6 +18,33 @@ def fetch_replies(video_id, parent_id):
             return rows
 ```
 
+## Pseudocode (plain English)
+
+```text
+FUNCTION fetch_replies(video_id, parent_id)
+
+    CREATE an empty list for the replies
+    START at the first page
+
+    REPEAT:
+        ASK YouTube for up to 100 replies to this comment
+
+        FOR EACH reply received:
+            TURN it into a row using comment_row
+            ADD the row to the list
+
+        GET the "next page" token from YouTube's answer
+
+        IF there is no next page:
+            RETURN the list of replies
+
+END FUNCTION
+
+
+NOTE: This function is never used in our run,
+      because collecting replies is switched off (INCLUDE_REPLIES = False).
+```
+
 ## What it does
 Downloads **all replies** under one top-level comment, 100 per request, following the page tokens.
 

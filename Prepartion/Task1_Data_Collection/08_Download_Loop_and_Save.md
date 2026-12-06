@@ -29,6 +29,47 @@ print("Minimum of 1,000 reached ✅" if len(raw) >= MIN_TOTAL_COMMENTS
 raw.head()
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE an empty list for all comments
+
+FOR EACH video:
+    TRY to collect its comments using fetch_comments (up to 1,000)
+
+    IF YouTube returns an error (for example, comments are turned off):
+        DISPLAY "FAILED" and the reason
+        SKIP this video and continue with the next one
+
+    DISPLAY how many comments were collected and the video title
+    ADD the comments to the list
+
+END FOR
+
+CREATE a table from all collected comments
+
+REMOVE duplicate comments (same comment ID)
+
+ADD a column "comment_no" numbered 0, 1, 2, ...
+    (our own anonymous number for each comment)
+
+KEEP only these columns:
+    - comment_no
+    - video_id
+    - published_at
+    - likes
+    - text
+    (the comment ID is dropped here, so it is never saved)
+
+SAVE the table as outputs/raw_comments.csv
+
+IF there are at least 1,000 comments:
+    DISPLAY "Minimum of 1,000 reached"
+
+OTHERWISE:
+    DISPLAY a warning to add more videos
+```
+
 ## What it does
 Calls `fetch_comments()` for every video, combines the results, removes duplicates and the comment ID, and saves the **Task 1 deliverable**.
 

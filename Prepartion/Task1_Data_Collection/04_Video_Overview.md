@@ -23,6 +23,33 @@ display(overview)
 print(f"Total comments available: {overview['comments'].sum():,}")
 ```
 
+## Pseudocode (plain English)
+
+```text
+ASK YouTube for the details of all the videos in one request:
+    - title
+    - channel name
+    - publish date
+    - number of comments
+
+SAVE each video's title
+    (used later to show progress messages)
+
+CREATE a table with one row per video:
+    - video ID
+    - title
+    - channel
+    - date published
+    - number of comments
+    (if a video hides its comment count, use 0)
+
+SORT the table so the video with the most comments is first
+
+DISPLAY the table
+
+DISPLAY the total number of comments available across all videos
+```
+
 ## What it does
 Before downloading, asks the API for each video's **title, channel, date and comment count**. This shows whether we can reach 1,000 comments.
 

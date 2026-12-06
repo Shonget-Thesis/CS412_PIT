@@ -20,6 +20,37 @@ for name, (pipe, grid) in models.items():
     print(text)
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a baseline model that always predicts the most common label ("negative")
+PREDICT the 100 test comments with the baseline
+
+
+FOR EACH model (Logistic Regression, then Naive Bayes):
+
+    GRID SEARCH using only the 400 training comments:
+        FOR EACH setting to try (for example C = 0.3, 1, 3, 10):
+            SCORE the setting using 5-fold cross-validation (macro F1)
+
+        CHOOSE the best setting
+        TRAIN the model with that setting on all 400 training comments
+
+    SAVE the trained model
+
+    PREDICT the 100 test comments
+        (comments the model has never seen)
+
+    CROSS-VALIDATE on all 500 comments:
+        each comment is predicted by a model that did not see it
+        CALCULATE the scores
+
+    DISPLAY the best setting and the report for each label
+        (precision, recall, F1)
+
+END FOR
+```
+
 ## What it does
 **This is the core model training.** For each model it tunes the hyper-parameter, trains, predicts on the test set and runs cross-validation. It also creates a "dumb" baseline to compare against.
 

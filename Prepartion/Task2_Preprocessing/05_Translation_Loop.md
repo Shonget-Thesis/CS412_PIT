@@ -26,6 +26,37 @@ for src_code, group in todo.groupby("nllb_code"):
 print(f"Finished in {(time.time() - start) / 60:.1f} minutes")
 ```
 
+## Pseudocode (plain English)
+
+```text
+FIND the comments that need translation
+    (every comment that is NOT English and NOT emoji-only)
+
+KEEP each unique comment text only once
+
+DISPLAY how many comments will be translated
+
+CREATE an empty dictionary for the translations
+
+FOR EACH source language:
+
+    FOR EACH comment in that language:
+        SPLIT the comment into pieces using split_pieces
+        REMEMBER which comment each piece belongs to
+
+    TRANSLATE all the pieces using translate_pieces
+
+    FOR EACH comment in that language:
+        JOIN its English pieces back together
+        SAVE the result in the dictionary
+
+    DISPLAY the progress and the time taken
+
+END FOR
+
+DISPLAY the total time in minutes
+```
+
 ## What it does
 Uses `split_pieces()` and `translate_pieces()` on every non-English comment, then glues each comment's pieces back together.
 

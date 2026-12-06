@@ -10,6 +10,33 @@ def scores(y_true, y_pred):
     return {"accuracy": accuracy_score(y_true, y_pred), "precision": p, "recall": r, "f1": f}
 ```
 
+## Pseudocode (plain English)
+
+```text
+FUNCTION scores(y_true, y_pred)
+
+    FOR EACH label (negative, neutral, positive):
+        CALCULATE precision:
+            of the comments predicted as this label, how many were correct?
+
+        CALCULATE recall:
+            of the comments that really have this label, how many were found?
+
+        CALCULATE F1:
+            the balance between precision and recall
+
+    CALCULATE the macro average:
+        the simple average of the 3 labels
+        (each label counts equally, no matter how many comments it has)
+
+    CALCULATE accuracy:
+        the % of all predictions that were correct
+
+    RETURN accuracy, precision, recall, and F1
+
+END FUNCTION
+```
+
 ## What it does
 Computes the 4 evaluation metrics for any method.
 

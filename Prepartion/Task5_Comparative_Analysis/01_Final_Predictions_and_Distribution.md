@@ -34,6 +34,33 @@ plt.show()
 pct.round(1)
 ```
 
+## Pseudocode (plain English)
+
+```text
+RETRAIN the best model (Logistic Regression) on ALL 500 labelled comments
+
+PREDICT the label of EVERY comment (about 2,988)
+
+SAVE the predictions as outputs/ml_predictions.csv
+
+
+FOR EACH source (manual labels, VADER, TextBlob, AFINN, ML model):
+    CALCULATE the % of negative, neutral, and positive comments
+
+
+DRAW one horizontal bar per source, split into three colored parts:
+    - red part   = % negative
+    - gray part  = % neutral
+    - blue part  = % positive
+
+    IF a part is at least 6% wide:
+        WRITE its % inside it
+
+SAVE the chart as charts/sentiment_distribution.png
+
+DISPLAY the % table
+```
+
 ## What it does
 1. **Re-trains** the best model (Logistic Regression) on **all 500** labels.
 2. Predicts the sentiment of **all ~2,988 comments** → `outputs/ml_predictions.csv`.

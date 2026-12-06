@@ -46,6 +46,49 @@ pd.DataFrame({"stage": ["1. original (English)", "2. cleaned", "3. tokens", "4. 
 clean.loc[clean["clean_text"].str.contains("emoji_"), ["text_en", "processed_text"]].head(5)
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a list of words to KEEP even though they are stopwords:
+    - no, not, nor, never, against, but, very, too, only, don, won
+    (these change the meaning of the sentiment)
+
+CREATE the stopword list:
+    NLTK's English stopwords, MINUS the words to keep
+
+
+FOR EACH comment (English text):
+
+    STEP 1: lexicon_text   = light_clean(text)
+            (for the lexicons)
+
+    STEP 2: clean_text     = full_clean(text)
+
+    STEP 3: tokens         = SPLIT clean_text into words
+
+    STEP 4: tokens_no_stop = tokens WITHOUT stopwords and 1-letter words
+
+    STEP 5: lemmas         = lemmatize(tokens_no_stop)
+
+    STEP 6: processed_text = JOIN the lemmas with spaces
+            (for the machine learning model)
+
+    COUNT how many lemmas the comment has
+
+END FOR
+
+REMOVE comments that became empty after cleaning
+
+CHANGE the word lists into normal text
+SAVE everything as outputs/cleaned_comments.csv
+
+
+(cell 30) PICK one example comment
+          DISPLAY it at every stage (for the presentation slide)
+
+(cell 31) DISPLAY 5 comments whose emojis were changed into words
+```
+
 ## What it does
 Runs every stage on every comment and saves the **Task 2 deliverable** `outputs/cleaned_comments.csv`.
 

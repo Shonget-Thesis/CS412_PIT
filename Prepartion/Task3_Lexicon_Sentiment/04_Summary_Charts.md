@@ -38,6 +38,43 @@ print("How often two lexicons give the same label (%):")
 agree.round(0)
 ```
 
+## Pseudocode (plain English)
+
+```text
+CHART 1: Sentiment distribution per lexicon
+
+    CREATE 3 charts side by side
+
+    FOR EACH lexicon (VADER, TextBlob, AFINN):
+        COUNT the % of negative, neutral, and positive comments
+        DRAW one bar per label in its color
+        WRITE the % above each bar
+
+    SAVE the chart as charts/lexicon_distribution.png
+
+
+CHART 2: Score distributions
+
+    CREATE 3 charts side by side
+
+    FOR EACH score (VADER compound, TextBlob polarity, AFINN score):
+        IF it is AFINN:
+            LIMIT the scores to between -20 and +20 (easier to read)
+
+        DRAW a histogram (how many comments got each score)
+        DRAW a vertical line at 0
+
+    SAVE the chart as charts/lexicon_score_histograms.png
+
+
+TABLE: Agreement between lexicons
+
+    FOR EACH pair of lexicons:
+        CALCULATE the % of comments where both give the same label
+
+    DISPLAY the agreement table
+```
+
 ## What it does
 Draws 2 charts and an agreement table:
 1. `lexicon_distribution.png`: % negative/neutral/positive for each lexicon (bar charts)

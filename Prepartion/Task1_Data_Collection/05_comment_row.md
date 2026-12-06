@@ -22,6 +22,36 @@ def comment_row(video_id, item, comment_type):
     }
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a pattern that finds @usernames inside a comment
+    (but ignores timestamps like @2:56)
+
+
+FUNCTION comment_row(video_id, item, comment_type)
+
+    GET the comment details from the YouTube response
+
+    DO NOT read:
+        - the author's name
+        - the author's channel link
+        - the author's profile photo
+        (this protects the commenters' privacy)
+
+    CREATE one row with:
+        - video ID (which video the comment came from)
+        - comment ID (only used to remove duplicates, never saved)
+        - type ("comment" or "reply")
+        - date and time it was posted
+        - number of likes (use 0 if missing)
+        - the comment text, with every @username replaced by "@user"
+
+    RETURN the row
+
+END FUNCTION
+```
+
 ## What it does
 Turns **one comment from the API response** into **one row** of our table. This is where the **ethics rules** are enforced.
 

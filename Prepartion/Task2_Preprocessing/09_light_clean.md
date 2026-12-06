@@ -15,6 +15,31 @@ def light_clean(text):
     return " ".join(text.split())
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a pattern that finds web links
+CREATE a pattern that finds @usernames
+
+
+FUNCTION light_clean(text)
+    (used for the lexicons: VADER, TextBlob, AFINN)
+
+    REMOVE all web links
+    REMOVE all @usernames and "@user"
+    REPLACE multiple spaces with a single space
+
+    DO NOT change:
+        - capital letters
+        - punctuation like !!!
+        - emojis
+        (VADER uses these to measure how strong the emotion is)
+
+    RETURN the text
+
+END FUNCTION
+```
+
 ## What it does
 **Light** cleaning for the **lexicons** (VADER, TextBlob, AFINN): removes only links and usernames, and keeps everything else.
 

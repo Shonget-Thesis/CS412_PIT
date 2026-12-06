@@ -15,6 +15,33 @@ def full_clean(text):
     return " ".join(text.split())
 ```
 
+## Pseudocode (plain English)
+
+```text
+FUNCTION full_clean(text)
+    (used for the machine learning model)
+
+    REMOVE all web links and @usernames
+
+    CHANGE every emoji into a word
+        (example: 😂 becomes emoji_face_with_tears_of_joy)
+
+    CHANGE all letters to lowercase
+    CHANGE curly apostrophes (’) into straight ones (')
+
+    CHANGE "n't" into " not"
+        (example: don't becomes do not)
+
+    REMOVE everything that is not a letter, an underscore, or a space
+        (numbers and punctuation disappear)
+
+    REPLACE multiple spaces with a single space
+
+    RETURN the cleaned text
+
+END FUNCTION
+```
+
 ## What it does
 **Full** cleaning for the **ML model**: lowercase, emojis → words, expand `n't`, remove numbers and punctuation.
 

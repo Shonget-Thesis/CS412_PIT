@@ -25,6 +25,43 @@ def fetch_comments(video_id, limit):
             return rows
 ```
 
+## Pseudocode (plain English)
+
+```text
+FUNCTION fetch_comments(video_id, limit)
+
+    CREATE an empty list for the comments
+    SET the comment counter to 0
+    START at the first page
+
+    REPEAT:
+        ASK YouTube for up to 100 comments of this video, newest first
+
+        FOR EACH comment received:
+            TAKE the main (top-level) comment
+            TURN it into a row using comment_row
+            ADD the row to the list
+            INCREASE the counter by 1
+
+            IF collecting replies is switched on
+               AND this comment has replies:
+                GET its replies using fetch_replies
+                ADD them to the list
+
+            IF the counter has reached the limit (1,000):
+                RETURN the list
+                (stop early: the video is NOT skipped,
+                 we keep the 1,000 comments already collected)
+
+        GET the "next page" token from YouTube's answer
+
+        IF there is no next page:
+            RETURN the list
+            (the video had fewer than 1,000 comments, so we got all of them)
+
+END FUNCTION
+```
+
 ## What it does
 The main downloader. Gets up to `limit` **top-level comments** of one video, 100 per request, using pagination.
 

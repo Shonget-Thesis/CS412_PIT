@@ -34,6 +34,38 @@ final["text_en"] = final["text_en"].fillna("").astype(str)
 print(f"{len(final):,} comments ready for preprocessing")
 ```
 
+## Pseudocode (plain English)
+
+```text
+INSTALL the NLP libraries:
+    - vaderSentiment, textblob, afinn (the three lexicons)
+    - emoji (to turn emojis into words)
+    - nltk (for tokenizing, stopwords, and lemmatizing)
+
+LOAD the libraries
+
+DOWNLOAD the NLTK data files:
+    - the tokenizer
+    - the stopword list
+    - the WordNet dictionary (for lemmatizing)
+    - the part-of-speech tagger
+
+CREATE the folder outputs/charts
+
+IF the translated comments are not loaded yet
+   (Tasks 1 and 2 were skipped):
+
+    IF the file translated_comments.csv does not exist:
+        ASK the user to upload it
+
+    LOAD translated_comments.csv
+
+MAKE SURE every English text is a string
+    (replace missing text with an empty string)
+
+DISPLAY how many comments are ready
+```
+
 ## What it does
 Installs/imports the NLP libraries and downloads NLTK's data files. It also lets you **start here** by uploading `translated_comments.csv` (skipping Steps 1–10).
 

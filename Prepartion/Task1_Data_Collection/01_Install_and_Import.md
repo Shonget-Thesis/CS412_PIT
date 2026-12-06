@@ -24,6 +24,26 @@ pd.set_option("display.max_colwidth", 120)
 print("Libraries loaded. GPU available:", torch.cuda.is_available())
 ```
 
+## Pseudocode (plain English)
+
+```text
+INSTALL the libraries that Colab does not have yet:
+    - YouTube API client (to talk to YouTube)
+    - lingua (to detect the language of a comment)
+    - sentencepiece (needed by the translation model)
+
+LOAD all the tools the project needs:
+    - pandas for working with tables
+    - the YouTube API client
+    - the lingua language detector
+    - the translation model tools (transformers, torch)
+
+CREATE a folder called "outputs"
+    (if it already exists, do nothing)
+
+DISPLAY whether a GPU is available
+```
+
 ## What it does
 Installs the libraries that Colab doesn't have, imports everything Task 1 and Task 2 need, and creates the `outputs/` folder.
 

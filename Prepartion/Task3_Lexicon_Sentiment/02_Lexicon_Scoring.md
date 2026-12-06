@@ -50,6 +50,49 @@ lex[["text_en", "vader_compound", "vader_label", "textblob_polarity", "textblob_
      "afinn_score", "afinn_label"]].sample(8, random_state=7)
 ```
 
+## Pseudocode (plain English)
+
+```text
+LOAD the three lexicons: VADER, TextBlob, AFINN
+
+SET the chart colors:
+    - red for negative
+    - gray for neutral
+    - blue for positive
+
+
+FOR EACH comment (lightly cleaned English text):
+
+    VADER:
+        GET the negative, neutral, and positive proportions
+        GET the compound score (from -1 to +1)
+        LABEL it using to_label(compound, 0.05)
+
+    TextBlob:
+        GET the polarity score (from -1 to +1)
+        GET the subjectivity score (0 = fact, 1 = opinion)
+        LABEL it using to_label(polarity)
+
+    AFINN:
+        GET the total of all word scores
+        LABEL it using to_label(score)
+
+    MAJORITY VOTE:
+        LABEL it using majority (the label at least 2 lexicons agree on)
+
+END FOR
+
+SAVE all scores and labels as outputs/lexicon_results.csv
+
+CREATE a table showing the % of negative, neutral, and positive
+    for each method
+
+DISPLAY the table
+
+
+(cell 35) DISPLAY 8 random comments with all their scores (for the slide)
+```
+
 ## What it does
 Applies all three lexicons to every comment's `lexicon_text` (the lightly cleaned English text), then saves the **Task 3 deliverable**.
 

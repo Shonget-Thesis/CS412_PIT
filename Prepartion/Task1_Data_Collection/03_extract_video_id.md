@@ -44,6 +44,51 @@ video_ids = list(dict.fromkeys(extract_video_id(v) for v in VIDEOS))  # removes 
 print(f"{len(video_ids)} videos:", video_ids)
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a list of the 10 YouTube video links to collect from
+
+SET the collection rules:
+    - Take at most 1,000 comments from EACH video
+    - Do NOT collect replies
+    - The whole dataset must have at least 1,000 comments
+
+
+FUNCTION extract_video_id(value)
+
+    CREATE a list of YouTube link patterns:
+        - Regular YouTube URL
+        - Shortened YouTube URL
+        - YouTube Shorts URL
+        - Embedded YouTube URL
+
+    FOR EACH pattern in the list:
+        CHECK if the input matches the pattern
+
+        IF a match is found:
+            EXTRACT the 11-character video ID
+            RETURN the video ID
+
+    CHECK if the input is already an 11-character video ID
+
+    IF it is:
+        RETURN the input
+
+    OTHERWISE:
+        DISPLAY an error because no valid video ID was found
+
+END FUNCTION
+
+
+FOR EACH link in the video list:
+    GET its video ID using extract_video_id
+
+REMOVE any duplicate IDs (keeping the original order)
+
+DISPLAY how many videos there are and their IDs
+```
+
 ## What it does
 Lists the 10 news videos and the collection settings. `extract_video_id()` turns any YouTube link into the 11-character **video ID** that the API needs.
 

@@ -10,6 +10,25 @@ def majority(row):
     return votes.index[0] if votes.iloc[0] >= 2 else "neutral"
 ```
 
+## Pseudocode (plain English)
+
+```text
+FUNCTION majority(row)
+
+    COUNT the votes from the three lexicons:
+        - VADER's label
+        - TextBlob's label
+        - AFINN's label
+
+    IF the most common label has at least 2 votes:
+        RETURN that label
+
+    OTHERWISE (all three labels are different):
+        RETURN "neutral"
+
+END FUNCTION
+```
+
 ## What it does
 Combines the three lexicons into **one label by majority vote**.
 

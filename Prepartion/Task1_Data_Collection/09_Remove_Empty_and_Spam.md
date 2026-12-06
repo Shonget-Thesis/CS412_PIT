@@ -21,6 +21,32 @@ df = df[~empty & ~spam].reset_index(drop=True)
 print(f"\nComments after cleaning: {len(df):,}")
 ```
 
+## Pseudocode (plain English)
+
+```text
+SET the spam limit to 3,000 characters
+
+MAKE a copy of the raw comments table
+
+CLEAN the text of every comment:
+    - Replace missing text with an empty string
+    - Remove spaces at the start and end
+
+FIND the comments that are empty
+
+FIND the comments that are longer than 3,000 characters (spam)
+
+DISPLAY how many empty comments were found
+DISPLAY how many spam comments were found
+
+IF there is any spam:
+    DISPLAY the spam comments (number, video, and length)
+
+KEEP only the comments that are NOT empty AND NOT spam
+
+DISPLAY how many comments are left (2,988)
+```
+
 ## What it does
 Removes rows with **no text** and **spam** (comments over 3,000 characters).
 

@@ -12,6 +12,21 @@ print(f"{len(wrong)} of {(check['label'] == 'negative').sum()} negative comments
 wrong[["text_en", "vader_compound"]].sample(8, random_state=1)
 ```
 
+## Pseudocode (plain English)
+
+```text
+JOIN the labelled comments with their English text and VADER score
+
+FIND the comments where:
+    - the human label is NEGATIVE
+    - BUT VADER's label is POSITIVE
+
+DISPLAY how many there are
+    (result: 125 of 365 negative comments)
+
+DISPLAY 8 random examples with their VADER score
+```
+
 ## What it does
 Finds comments that humans labelled **negative** but VADER scored **positive**, which shows *why* the lexicons fail.
 

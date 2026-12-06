@@ -67,6 +67,56 @@ df["nllb_code"] = detected.str[1]
 print(df["language"].value_counts().to_string())
 ```
 
+## Pseudocode (plain English)
+
+```text
+CREATE a list of common Tagalog words
+CREATE a list of Cebuano-only words
+
+CREATE a list of languages the detector can choose from,
+    each with its code for the translation model
+
+BUILD the language detector using that list of languages
+
+
+FUNCTION detect(text)
+
+    IF the text has no letters at all (only emojis or numbers):
+        RETURN "none" (nothing to translate)
+
+    ASK the detector for its best guess and how sure it is
+
+    IF the text has no English-alphabet letters
+       (for example Chinese, Japanese, or Russian):
+        RETURN the detector's guess
+        (the detector is reliable for these writing systems)
+
+    GET all the words of the text in lowercase
+
+    IF any word is a Cebuano word:
+        RETURN Cebuano
+
+    IF any word is a Tagalog word:
+        RETURN Tagalog
+        (Taglish also counts as Tagalog)
+
+    IF the detector is at least 90% sure of another language
+       AND the comment has 4 or more words:
+        RETURN that language
+
+    OTHERWISE:
+        RETURN English
+
+END FUNCTION
+
+
+FOR EACH comment:
+    DETECT its language using detect
+    SAVE the language code and the translation-model code in two columns
+
+DISPLAY how many comments there are in each language
+```
+
 ## What it does
 Decides the language of every comment, so we know which ones to translate and **from which language**.
 

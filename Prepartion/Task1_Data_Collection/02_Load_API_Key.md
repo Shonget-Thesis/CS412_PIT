@@ -16,6 +16,25 @@ youtube = build("youtube", "v3", developerKey=API_KEY)
 print("API key loaded:", "yes" if API_KEY else "NO - see the instructions above")
 ```
 
+## Pseudocode (plain English)
+
+```text
+TRY to read the API key from Colab's Secrets panel
+
+IF that does not work (not in Colab, or no secret saved):
+    ASK the user to paste the API key
+    (the typing is hidden so nobody can see it)
+
+CONNECT to the YouTube Data API v3 using the key
+    and call this connection "youtube"
+
+IF a key was loaded:
+    DISPLAY "API key loaded: yes"
+
+OTHERWISE:
+    DISPLAY "API key loaded: NO"
+```
+
 ## What it does
 Reads the YouTube Data API key **without writing it in the notebook**, then creates the `youtube` client used by every later API call.
 

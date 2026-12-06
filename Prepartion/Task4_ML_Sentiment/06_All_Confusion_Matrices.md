@@ -17,6 +17,20 @@ fig.savefig("outputs/charts/confusion_matrices_all_methods.png", dpi=160)
 plt.show()
 ```
 
+## Pseudocode (plain English)
+
+```text
+GET all methods except the baseline (6 methods)
+
+CREATE a grid of charts: 2 rows, 3 columns
+
+FOR EACH method:
+    DRAW its confusion matrix on the 100 test comments
+    SET the title to the method name and its macro F1
+
+SAVE the grid as charts/confusion_matrices_all_methods.png
+```
+
 ## What it does
 Draws a 2 × 3 grid with the confusion matrix of all 6 methods (LR, NB, VADER, TextBlob, AFINN, majority vote) on the same test set → `charts/confusion_matrices_all_methods.png`.
 

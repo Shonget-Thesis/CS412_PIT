@@ -18,6 +18,25 @@ print(f"{len(data)} labelled comments")
 data["label"].value_counts().to_frame("comments").assign(share=lambda d: (d.comments / len(data) * 100).round(1))
 ```
 
+## Pseudocode (plain English)
+
+```text
+IF the file labeled_sample.csv does not exist:
+    ASK the user to upload it
+
+LOAD the 500 manual labels (comment number and label)
+
+JOIN the labels with the cleaned text (processed_text),
+    matching them by comment number
+
+JOIN the result with the four lexicon labels,
+    matching them by comment number
+
+DISPLAY "500 labelled comments"
+
+DISPLAY how many comments are negative, neutral, and positive, and their %
+```
+
 ## What it does
 Loads the 500 **manually labelled** comments (the **ground truth**) and joins them with the ML text and the lexicon labels.
 

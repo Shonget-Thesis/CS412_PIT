@@ -25,6 +25,39 @@ def translate_pieces(pieces, src_code):
     return results
 ```
 
+## Pseudocode (plain English)
+
+```text
+SET how many pieces to translate at once:
+    - 32 if using a GPU
+    - 4 if using a CPU
+
+
+FUNCTION translate_pieces(pieces, src_code)
+
+    TELL the tokenizer which language the text is in
+
+    CREATE an empty list for the translations
+
+    FOR EACH group of 32 (or 4) pieces:
+        CONVERT the text into numbers (tokens)
+            - make all pieces the same length
+            - cut pieces longer than 200 tokens
+
+        WITHOUT training the model:
+            GENERATE the translation with these settings:
+                - the output language must be English
+                - at most 200 tokens long
+                - compare the 2 best options at each step (beam search)
+
+        CONVERT the numbers back into English text
+        ADD the translations to the list
+
+    RETURN the list of translations (in the same order as the input)
+
+END FUNCTION
+```
+
 ## What it does
 Translates a list of sentences **from one source language to English**, in batches.
 

@@ -14,6 +14,24 @@ print(f"{len(suspect)} translations are less than half the original length - wor
 display(suspect[["text", "text_en"]])
 ```
 
+## Pseudocode (plain English)
+
+```text
+PICK 10 random translated comments
+
+DISPLAY each one's language, original text, and English translation
+
+FOR EACH translated comment:
+    COMPARE the length of the English text with the original text
+
+FIND the translations that are less than half as long as the original
+    (the model may have left out part of the comment)
+
+DISPLAY how many suspicious translations there are
+
+DISPLAY them so they can be checked by hand
+```
+
 ## What it does
 A **manual quality check**: shows 10 random translations and flags suspicious ones.
 

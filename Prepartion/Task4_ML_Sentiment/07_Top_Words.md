@@ -13,6 +13,23 @@ for i, cls in enumerate(lr.named_steps["clf"].classes_):
     print(f"{cls:9s}: " + ", ".join(vocab[top]))
 ```
 
+## Pseudocode (plain English)
+
+```text
+GET the trained Logistic Regression model
+
+GET the vocabulary
+    (the word or word pair behind each TF-IDF column)
+
+FOR EACH label (negative, neutral, positive):
+    GET the weight of every word for this label
+        (how strongly the word points to this label)
+
+    FIND the 12 words with the highest weights
+
+    DISPLAY the label and its top 12 words
+```
+
 ## What it does
 Shows the **12 words with the highest weight for each class**, i.e. what the model relies on. This makes the model **explainable**.
 

@@ -13,6 +13,27 @@ model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME).to(device).eval()
 print(f"Model loaded on {device.upper()}")
 ```
 
+## Pseudocode (plain English)
+
+```text
+SET the model name to Meta's NLLB-200 translation model
+
+IF a GPU is available:
+    USE the GPU
+
+OTHERWISE:
+    USE the CPU
+
+DOWNLOAD and LOAD the tokenizer
+    (it converts text into numbers the model understands, and back)
+
+DOWNLOAD and LOAD the translation model
+MOVE the model to the GPU or CPU
+SET the model to "use only" mode (no training)
+
+DISPLAY where the model is running (GPU or CPU)
+```
+
 ## What it does
 Downloads and loads Meta's **NLLB-200** ("No Language Left Behind") model, which translates between 200 languages including Tagalog and Cebuano.
 

@@ -40,6 +40,32 @@ plt.show()
 print("Saved outputs/ml_results.txt and outputs/confusion_matrix.png")
 ```
 
+## Pseudocode (plain English)
+
+```text
+FOR EACH lexicon method (VADER, TextBlob, AFINN, majority vote):
+    GET its labels for the same 100 test comments
+    CALCULATE its scores on all 500 labelled comments
+
+CREATE TABLE 1: scores of every method on the 100 test comments
+CREATE TABLE 2: scores of every method on all 500 comments
+
+CHOOSE the best ML model:
+    the one with the highest cross-validated macro F1
+    (result: Logistic Regression)
+
+DISPLAY both tables
+DISPLAY the name of the best model
+
+SAVE all reports and tables as outputs/ml_results.txt
+
+DRAW the confusion matrix of the best model on the test set:
+    - rows = the real label
+    - columns = the predicted label
+
+SAVE it as outputs/confusion_matrix.png
+```
+
 ## What it does
 Scores the 4 lexicon methods on the **same** test comments and the same 500 labels, builds the comparison tables, picks the best ML model, saves `ml_results.txt` and plots the best model's confusion matrix.
 
