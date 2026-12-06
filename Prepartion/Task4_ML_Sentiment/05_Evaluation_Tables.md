@@ -43,20 +43,23 @@ print("Saved outputs/ml_results.txt and outputs/confusion_matrix.png")
 ## Pseudocode (plain English)
 
 ```text
-FOR EACH m, col IN [VADER, TextBlob, AFINN, majority vote]:
-    test_preds[m] = test[col]
-    cv_scores[m]  = scores(y, data[col])
+FOR EACH lexicon:
+    GET its labels for the test set
+    SCORE it on all 500 comments
 
-test_table = scores(test.label, p) FOR EACH method
-cv_table   = cv_scores
-best = model with highest cv F1               // Logistic Regression
+CREATE the test-set results table
 
-SHOW test_table, cv_table, best
+CREATE the cross-validation results table
 
-WRITE report, test_table, cv_table, best -> outputs/ml_results.txt
+CHOOSE the best ML model
 
-CONFUSION MATRIX(test.label, test_preds[best])
-SAVE -> outputs/confusion_matrix.png
+DISPLAY both tables and the best model
+
+SAVE the results as ml_results.txt
+
+DRAW the confusion matrix of the best model
+
+SAVE it as confusion_matrix.png
 ```
 
 ## What it does

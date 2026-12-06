@@ -21,18 +21,27 @@ def fetch_replies(video_id, parent_id):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION fetch_replies(video_id, parent_id):
-    rows = []
-    page_token = None
-    LOOP:
-        response = GET 100 replies of parent_id (page_token)
-        rows += comment_row(video_id, item, "reply") FOR EACH item
-        page_token = response.nextPageToken
-        IF no page_token:
-            RETURN rows
+FUNCTION fetch_replies(video_id, parent_id)
+
+    CREATE an empty list of rows
+    START at the first page
+
+    REPEAT:
+        ASK YouTube for up to 100 replies to the comment
+
+        FOR EACH reply:
+            CONVERT it into a row
+            ADD the row to the list
+
+        GET the next page token
+
+        IF there is no next page:
+            RETURN the list of rows
+
 END FUNCTION
 
-// not used: INCLUDE_REPLIES = False
+
+NOTE: not used, because replies are switched off
 ```
 
 ## What it does

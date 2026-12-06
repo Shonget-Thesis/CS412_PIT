@@ -17,13 +17,20 @@ def lemmatize(tokens):
 ## Pseudocode (plain English)
 
 ```text
-LEMMATIZER = WordNet lemmatizer
-POS_MAP = {J: adjective, V: verb, N: noun, R: adverb}
+CREATE the lemmatizer
 
-FUNCTION lemmatize(tokens):
-    tagged = POS tag each token             // ("stopped", "VBD")
-    RETURN LEMMATIZER(w, POS_MAP[tag] OR noun) FOR EACH w, tag IN tagged
-                                            // stopped -> stop, prices -> price
+CREATE a table of word types (adjective, verb, noun, adverb)
+
+
+FUNCTION lemmatize(tokens)
+
+    TAG each word with its word type
+
+    FOR EACH word:
+        CHANGE it to its base form
+
+    RETURN the list of base forms
+
 END FUNCTION
 ```
 

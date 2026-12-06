@@ -21,15 +21,18 @@ print(f"Translated: {final['translated'].sum()}   Kept as is: {(~final['translat
 ## Pseudocode (plain English)
 
 ```text
-df.text_en = translations[text] OR text
-df.translated = needs_translation
-final = df WITHOUT nllb_code
+ADD the English text to each comment
+    (use the original text if it was not translated)
 
-SAVE final -> outputs/translated_comments.csv
+MARK which comments were translated
 
-summary = count per language + share %
-SHOW summary
-PRINT count translated, count kept as is
+REMOVE the translation code column
+
+SAVE the table as translated_comments.csv
+
+DISPLAY how many comments are in each language
+
+DISPLAY how many were translated
 ```
 
 ## What it does

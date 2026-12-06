@@ -41,21 +41,21 @@ agree.round(0)
 ## Pseudocode (plain English)
 
 ```text
-// Chart 1
-FOR EACH m IN [vader, textblob, afinn]:
-    counts = % of each label in m
-    BAR chart(counts, COLORS), % above each bar
-SAVE -> charts/lexicon_distribution.png
+FOR EACH lexicon:
+    COUNT the % of each label
+    DRAW a bar chart
 
-// Chart 2
-FOR EACH col IN [vader_compound, textblob_polarity, afinn_score]:
-    HISTOGRAM(col clipped to -20..20, 30 bins), line at 0
-SAVE -> charts/lexicon_score_histograms.png
+SAVE the bar charts
 
-// Agreement table
-names = {vader_label: VADER, textblob_label: TextBlob, afinn_label: AFINN}
-agree[a][b] = % where label a == label b, FOR EACH pair a, b
-SHOW agree
+FOR EACH lexicon:
+    DRAW a histogram of its scores
+
+SAVE the histograms
+
+FOR EACH pair of lexicons:
+    CALCULATE how often they agree
+
+DISPLAY the agreement table
 ```
 
 ## What it does

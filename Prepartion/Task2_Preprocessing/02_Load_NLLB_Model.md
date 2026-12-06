@@ -16,12 +16,19 @@ print(f"Model loaded on {device.upper()}")
 ## Pseudocode (plain English)
 
 ```text
-MODEL_NAME = "facebook/nllb-200-distilled-600M"
-device = "cuda" IF GPU ELSE "cpu"
+SET the model name to NLLB-200
 
-tokenizer = LOAD tokenizer(MODEL_NAME)
-model = LOAD model(MODEL_NAME) -> device, eval mode
-PRINT device
+IF a GPU is available:
+    USE the GPU
+
+OTHERWISE:
+    USE the CPU
+
+LOAD the tokenizer
+
+LOAD the translation model
+
+DISPLAY where the model is running
 ```
 
 ## What it does

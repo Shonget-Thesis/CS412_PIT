@@ -24,19 +24,24 @@ print(f"\nComments after cleaning: {len(df):,}")
 ## Pseudocode (plain English)
 
 ```text
-MAX_COMMENT_CHARS = 3000
+SET the spam limit to 3,000 characters
 
-df = COPY raw
-df.text = text, missing -> "", trimmed
+COPY the raw table (df)
 
-empty = text == ""
-spam  = len(text) > MAX_COMMENT_CHARS
-PRINT count of empty, count of spam
-IF any spam:
-    SHOW spam rows (comment_no, video_id, length)
+CLEAN the text: fill missing text and trim spaces
 
-df = rows NOT empty AND NOT spam
-PRINT len(df)
+FIND the empty comments
+
+FIND the spam comments (longer than 3,000 characters)
+
+DISPLAY how many empty and spam comments were found
+
+IF there is spam:
+    DISPLAY the spam comments
+
+KEEP only the comments that are not empty and not spam
+
+DISPLAY how many comments are left
 ```
 
 ## What it does

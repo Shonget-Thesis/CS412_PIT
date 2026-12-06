@@ -49,28 +49,28 @@ clean.loc[clean["clean_text"].str.contains("emoji_"), ["text_en", "processed_tex
 ## Pseudocode (plain English)
 
 ```text
-KEEP = {no, not, nor, never, against, but, very, too, only, don, won}
-STOPWORDS = NLTK English stopwords - KEEP
+CREATE a list of words to keep (no, not, never, but, very, ...)
 
-clean = COPY final (comment_no, video_id, text_en)
-clean.lexicon_text   = light_clean(text_en)          // -> lexicons
-clean.clean_text     = full_clean(text_en)
-clean.tokens         = word_tokenize(clean_text)
-clean.tokens_no_stop = tokens NOT IN STOPWORDS AND len > 1
-clean.lemmas         = lemmatize(tokens_no_stop)
-clean.processed_text = JOIN lemmas                   // -> ML model
-clean.n_tokens       = len(lemmas)
-clean = rows WHERE lexicon_text not empty
+CREATE the stopword list without those words
 
-out = COPY clean, word lists -> text
-SAVE out -> outputs/cleaned_comments.csv
+COPY the translated comments (clean)
 
-// cell 30
-example = a comment with 8-14 lemmas
-SHOW example at every stage
+FOR EACH comment:
+    LIGHT CLEAN the text (for the lexicons)
+    FULL CLEAN the text
+    SPLIT it into words
+    REMOVE the stopwords
+    LEMMATIZE the words
+    JOIN the words back into text (for the ML model)
+    COUNT the words
 
-// cell 31
-SHOW 5 comments containing "emoji_"
+REMOVE empty comments
+
+SAVE the table as cleaned_comments.csv
+
+DISPLAY one example at every stage
+
+DISPLAY examples of emojis converted into words
 ```
 
 ## What it does

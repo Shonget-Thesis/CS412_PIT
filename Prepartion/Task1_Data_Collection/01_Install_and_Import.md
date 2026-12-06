@@ -27,11 +27,16 @@ print("Libraries loaded. GPU available:", torch.cuda.is_available())
 ## Pseudocode (plain English)
 
 ```text
-INSTALL google-api-python-client, lingua, sentencepiece
-IMPORT json, re, time, pandas, torch, YouTube client, lingua, transformers, os
+INSTALL the missing libraries:
+    - YouTube API client
+    - lingua
+    - sentencepiece
 
-CREATE folder "outputs"
-PRINT GPU available?
+IMPORT all the libraries the project needs
+
+CREATE the "outputs" folder
+
+DISPLAY whether a GPU is available
 ```
 
 ## What it does

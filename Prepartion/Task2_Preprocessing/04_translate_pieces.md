@@ -28,20 +28,29 @@ def translate_pieces(pieces, src_code):
 ## Pseudocode (plain English)
 
 ```text
-PIECES_PER_RUN = 32 IF cuda ELSE 4
+SET the batch size (32 on GPU, 4 on CPU)
 
-FUNCTION translate_pieces(pieces, src_code):
-    tokenizer.src_lang = src_code
-    results = []
-    FOR EACH group of PIECES_PER_RUN IN pieces:
-        inputs = tokenizer(group)            // text -> tokens, padded, max 200
-        out = model.generate(inputs,
-                  target = English, max 200 tokens, beams = 2)
-        results += decode(out)               // tokens -> English text
-    RETURN results
+
+FUNCTION translate_pieces(pieces, src_code)
+
+    SET the source language
+
+    CREATE an empty list of results
+
+    FOR EACH batch of pieces:
+        CONVERT the text into tokens
+
+        TRANSLATE the tokens into English
+
+        CONVERT the tokens back into text
+        ADD the translations to the results
+
+    RETURN the results
+
 END FUNCTION
 
-SHOW split_pieces(example comment)
+
+DISPLAY an example of split_pieces
 ```
 
 ## What it does

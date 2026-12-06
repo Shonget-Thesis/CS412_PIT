@@ -17,13 +17,15 @@ display(suspect[["text", "text_en"]])
 ## Pseudocode (plain English)
 
 ```text
-sample = 10 random translated rows (language, text, text_en)
-SHOW sample
+PICK 10 random translated comments
 
-ratio = len(text_en) / len(text)
-suspect = translated AND ratio < 0.5       // translation may be missing parts
-PRINT len(suspect)
-SHOW suspect (text, text_en)
+DISPLAY the original and the translation
+
+COMPARE the length of each translation to its original
+
+FIND translations less than half as long as the original
+
+DISPLAY those translations for checking
 ```
 
 ## What it does

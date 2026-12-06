@@ -53,37 +53,32 @@ lex[["text_en", "vader_compound", "vader_label", "textblob_polarity", "textblob_
 ## Pseudocode (plain English)
 
 ```text
-IMPORT VADER, TextBlob, AFINN
-LABELS = [negative, neutral, positive]
-COLORS = {negative: red, neutral: gray, positive: blue}
+IMPORT VADER, TextBlob and AFINN
 
-vader = VADER analyzer
-afinn = AFINN (with emoticons)
-lex = COPY clean (comment_no, video_id, text_en, lexicon_text)
+SET the label colors
 
-// VADER
-v = vader.polarity_scores(lexicon_text)
-lex.vader_neg, vader_neu, vader_pos, vader_compound = v
-lex.vader_label = to_label(vader_compound, 0.05)
+CREATE the VADER and AFINN scorers
 
-// TextBlob
-blobs = TextBlob(lexicon_text)
-lex.textblob_polarity     = blobs.polarity       // -1 to +1
-lex.textblob_subjectivity = blobs.subjectivity   // 0 to 1
-lex.textblob_label        = to_label(textblob_polarity)
+COPY the cleaned comments (lex)
 
-// AFINN
-lex.afinn_score = afinn.score(lexicon_text)
-lex.afinn_label = to_label(afinn_score)
+FOR EACH comment:
 
-lex.lexicon_majority = majority(row) FOR EACH row
+    SCORE it with VADER
+    LABEL the VADER score
 
-SAVE lex -> outputs/lexicon_results.csv
-dist = % of each label per method
-SHOW dist
+    SCORE it with TextBlob
+    LABEL the TextBlob score
 
-// cell 35
-SHOW 8 random rows with all scores
+    SCORE it with AFINN
+    LABEL the AFINN score
+
+    TAKE the majority vote of the three labels
+
+SAVE the table as lexicon_results.csv
+
+DISPLAY the % of each label for each lexicon
+
+DISPLAY 8 random examples
 ```
 
 ## What it does

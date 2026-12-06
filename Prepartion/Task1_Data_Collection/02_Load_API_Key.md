@@ -19,13 +19,14 @@ print("API key loaded:", "yes" if API_KEY else "NO - see the instructions above"
 ## Pseudocode (plain English)
 
 ```text
-TRY:
-    API_KEY = Colab secret "YOUTUBE_API_KEY"
-EXCEPT:
-    API_KEY = ASK user (hidden input)
+TRY to get the API key from Colab's Secrets
 
-youtube = YouTube API v3 client (API_KEY)
-PRINT key loaded? yes / NO
+IF that fails:
+    ASK the user to type the API key (hidden)
+
+CONNECT to the YouTube API using the key
+
+DISPLAY whether the key was loaded
 ```
 
 ## What it does

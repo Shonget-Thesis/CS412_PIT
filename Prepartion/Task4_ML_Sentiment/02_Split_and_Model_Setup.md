@@ -32,19 +32,23 @@ models = {
 ## Pseudocode (plain English)
 
 ```text
-IMPORT sklearn tools
-SEED = 42
+IMPORT the scikit-learn tools
 
-X = data.processed_text
-y = data.label
-train, test = SPLIT data 80/20, stratify = y      // 400 / 100
-cv = StratifiedKFold(5 folds)
-TFIDF = {ngram_range: (1, 2), min_df: 2, sublinear_tf: True}
+SET the random seed to 42
 
-models = {
-    "Logistic Regression":     TFIDF -> LogisticRegression(balanced),  try C = [0.3, 1, 3, 10]
-    "Multinomial Naive Bayes": TFIDF -> MultinomialNB,                 try alpha = [0.05, 0.1, 0.3, 1.0]
-}
+SET the input text (X) and the labels (y)
+
+SPLIT the data into 80% training and 20% testing
+
+SET up 5-fold cross-validation
+
+SET the TF-IDF settings
+
+CREATE the Logistic Regression model
+    - settings to try: C = 0.3, 1, 3, 10
+
+CREATE the Naive Bayes model
+    - settings to try: alpha = 0.05, 0.1, 0.3, 1.0
 ```
 
 ## What it does

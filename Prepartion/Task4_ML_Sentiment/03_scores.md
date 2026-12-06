@@ -13,9 +13,16 @@ def scores(y_true, y_pred):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION scores(y_true, y_pred):
-    p, r, f = macro precision, recall, F1 (average of the 3 labels)
-    RETURN {accuracy, precision: p, recall: r, f1: f}
+FUNCTION scores(y_true, y_pred)
+
+    CALCULATE the precision, recall and F1 for each label
+
+    AVERAGE them over the 3 labels
+
+    CALCULATE the accuracy
+
+    RETURN the accuracy, precision, recall and F1
+
 END FUNCTION
 ```
 

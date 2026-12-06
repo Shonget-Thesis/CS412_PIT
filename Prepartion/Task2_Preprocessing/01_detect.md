@@ -70,33 +70,46 @@ print(df["language"].value_counts().to_string())
 ## Pseudocode (plain English)
 
 ```text
-TAGALOG_WORDS = {ang, ng, mga, sa, po, ...}
-CEBUANO_WORDS = {dili, naa, kaayo, ...}
-LANGUAGES = {language: (short code, NLLB code)}    // e.g. Tagalog: ("tl", "tgl_Latn")
-CEBUANO = ("ceb", "ceb_Latn")
-NO_TEXT = ("none", None)
-detector = lingua detector(LANGUAGES)
+CREATE a list of common Tagalog words
+CREATE a list of Cebuano words
+CREATE a list of supported languages with their translation codes
 
-FUNCTION detect(text):
-    IF text has no letters:
-        RETURN NO_TEXT
-    top = detector's best guess + confidence
-    IF text has no A-Z letters:               // Chinese, Japanese, ...
-        RETURN top.language
-    words = lowercase words of text
-    IF words IN CEBUANO_WORDS:
-        RETURN CEBUANO
-    IF words IN TAGALOG_WORDS:
+BUILD the language detector
+
+
+FUNCTION detect(text)
+
+    IF the text has no letters:
+        RETURN "none"
+
+    ASK the detector for its best guess
+
+    IF the text is not in the English alphabet:
+        RETURN the detector's guess
+
+    GET all the words in the text
+
+    IF any word is Cebuano:
+        RETURN Cebuano
+
+    IF any word is Tagalog:
         RETURN Tagalog
-    IF top != English AND top.confidence >= 0.9 AND len(words) >= 4:
-        RETURN top.language
-    RETURN English
+
+    IF the detector is at least 90% sure
+       AND the comment has 4 or more words:
+        RETURN the detector's guess
+
+    OTHERWISE:
+        RETURN English
+
 END FUNCTION
 
-detected = detect(text) FOR EACH comment IN df
-df.language  = detected[0]
-df.nllb_code = detected[1]
-PRINT count per language
+
+FOR EACH comment:
+    DETECT its language
+    SAVE the language and its translation code
+
+DISPLAY how many comments are in each language
 ```
 
 ## What it does

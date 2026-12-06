@@ -37,22 +37,20 @@ pct.round(1)
 ## Pseudocode (plain English)
 
 ```text
-final_model = fitted[best].FIT(X, y)              // retrain on all 500
+RETRAIN the best model on all 500 labelled comments
 
-pred = COPY clean (comment_no, video_id, text_en)
-pred.ml_label = final_model.PREDICT(clean.processed_text)   // every comment
-SAVE pred -> outputs/ml_predictions.csv
+PREDICT the label of every comment
 
-dists = {Manual labels: gold.label, VADER, TextBlob, AFINN, ML: pred.ml_label}
-pct = % of each label per source
+SAVE the predictions as ml_predictions.csv
 
-left = 0
-FOR EACH lab IN LABELS:
-    STACKED BAR(pct[lab], start = left, color = COLORS[lab])
-    WRITE % inside IF >= 6
-    left += pct[lab]
-SAVE -> charts/sentiment_distribution.png
-SHOW pct
+FOR EACH method:
+    CALCULATE the % of each label
+
+DRAW a stacked bar chart comparing all methods
+
+SAVE the chart
+
+DISPLAY the % table
 ```
 
 ## What it does

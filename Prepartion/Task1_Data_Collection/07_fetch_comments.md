@@ -28,23 +28,32 @@ def fetch_comments(video_id, limit):
 ## Pseudocode (plain English)
 
 ```text
-FUNCTION fetch_comments(video_id, limit):
-    rows = []
-    count = 0
-    page_token = None
-    LOOP:
-        response = GET 100 comments of video_id (page_token, newest first)
-        FOR EACH thread IN response.items:
-            top = thread.topLevelComment
-            rows += comment_row(video_id, top, "comment")
-            count += 1
-            IF INCLUDE_REPLIES AND thread has replies:
-                rows += fetch_replies(video_id, top.id)
-            IF count >= limit:
-                RETURN rows          // stop at 1000, video NOT skipped
-        page_token = response.nextPageToken
-        IF no page_token:
-            RETURN rows              // fewer than 1000, got all
+FUNCTION fetch_comments(video_id, limit)
+
+    CREATE an empty list of rows
+    SET the counter to 0
+    START at the first page
+
+    REPEAT:
+        ASK YouTube for up to 100 comments of the video, newest first
+
+        FOR EACH comment:
+            CONVERT it into a row
+            ADD the row to the list
+            INCREASE the counter by 1
+
+            IF replies are switched on AND the comment has replies:
+                GET the replies
+                ADD them to the list
+
+            IF the counter has reached the limit:
+                RETURN the list of rows
+
+        GET the next page token
+
+        IF there is no next page:
+            RETURN the list of rows
+
 END FUNCTION
 ```
 

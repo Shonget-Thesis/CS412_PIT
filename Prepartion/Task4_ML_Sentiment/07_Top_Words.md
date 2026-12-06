@@ -16,12 +16,13 @@ for i, cls in enumerate(lr.named_steps["clf"].classes_):
 ## Pseudocode (plain English)
 
 ```text
-lr = fitted["Logistic Regression"]
-vocab = lr TF-IDF words
+GET the Logistic Regression model
 
-FOR EACH i, cls IN lr.classes:
-    top = 12 highest weights of class i
-    PRINT cls, vocab[top]
+GET its list of words
+
+FOR EACH label:
+    FIND the 12 words with the highest weights
+    DISPLAY the label and its words
 ```
 
 ## What it does

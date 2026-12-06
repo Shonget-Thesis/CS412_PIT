@@ -25,20 +25,27 @@ def comment_row(video_id, item, comment_type):
 ## Pseudocode (plain English)
 
 ```text
-HANDLE = pattern for @usernames (not timestamps like @2:56)
+CREATE a pattern that finds @usernames in text
 
-FUNCTION comment_row(video_id, item, comment_type):
-    s = item.snippet
-    // author name / channel / photo are never read
-    RETURN {
-        video_id,
-        comment_id   = item.id        // only for removing duplicates
-        type         = comment_type
-        published_at = s.publishedAt
-        likes        = s.likeCount OR 0
-        text         = s.textOriginal with @usernames -> "@user"
-    }
+
+FUNCTION comment_row(video_id, item, comment_type)
+
+    GET the comment details from the item
+
+    CREATE a row with:
+        - video ID
+        - comment ID (only for removing duplicates)
+        - type (comment or reply)
+        - date posted
+        - number of likes
+        - comment text, with @usernames replaced by "@user"
+
+    RETURN the row
+
 END FUNCTION
+
+
+NOTE: the author's name, channel and photo are never read
 ```
 
 ## What it does

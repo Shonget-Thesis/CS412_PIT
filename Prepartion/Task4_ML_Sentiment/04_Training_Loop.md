@@ -23,18 +23,23 @@ for name, (pipe, grid) in models.items():
 ## Pseudocode (plain English)
 
 ```text
-fitted, test_preds, cv_scores, report = {}, {}, {}, []
+CREATE empty storage for models, predictions, scores and reports
 
-test_preds["Majority baseline"] = always predict most common label ON test
+CREATE a baseline that always predicts "negative"
 
-FOR EACH name, (pipe, grid) IN models:
-    search = GridSearchCV(pipe, grid, macro F1, cv).FIT(train)   // tries every C / alpha
-    fitted[name] = search.best model
-    test_preds[name] = fitted[name].PREDICT(test)
-    cv_scores[name] = scores(y, cross_val_predict(fitted[name], X, y))   // all 500
-    text = name + best params + classification report
-    report += text
-    PRINT text
+PREDICT the test set with the baseline
+
+FOR EACH model:
+
+    TRY every setting on the training set
+
+    KEEP the model with the best setting
+
+    PREDICT the test set
+
+    CROSS-VALIDATE on all 500 comments
+
+    DISPLAY the best setting and the report
 ```
 
 ## What it does
